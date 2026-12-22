@@ -1,0 +1,2638 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ontology-Based Datasets & Containers">
+      
+      
+        <meta name="author" content="Elias M. P. Junior">
+      
+      
+        <link rel="canonical" href="https://docs.ontobdc.org/05-reference/04-state-machines/01-context/file-meaning-suggestion/">
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../../../01-command/01-core/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>File Meaning Suggestion - OntoBDC - Ontology-Based Datasets & Containers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#file-meaning-suggestion-state-machine" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+
+
+  
+  
+  
+  
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="OntoBDC - Ontology-Based Datasets &amp; Containers" class="md-header__button md-logo" aria-label="OntoBDC - Ontology-Based Datasets & Containers" data-md-component="logo">
+      <style>
+.ob-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  gap: 0.5rem;
+}
+html[data-md-color-scheme="slate"] .ob-logo,
+body[data-md-color-scheme="slate"] .ob-logo {
+  color: var(--md-default-fg-color);
+}
+.ob-logo .work {
+  color: #00bcd4;
+}
+.md-nav__title .ob-logo .work {
+  color: #ffffff !important;
+}
+.md-header__button.md-logo {
+  padding: 0.2rem !important;
+}
+.ob-logo-img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+}
+.ob-logo-text {
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+<div class="ob-logo">
+  <img src="../../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" class="ob-logo-img">
+  <span class="ob-logo-text">Onto<span class="work">BDC</span></span>
+</div>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OntoBDC - Ontology-Based Datasets & Containers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              File Meaning Suggestion
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .bd-header-links {
+        display: none;
+        margin-left: auto;
+        margin-right: 1.5rem;
+        gap: 1.5rem;
+        align-items: center;
+        height: 100%;
+      }
+      .bd-header-actions {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        height: 100%;
+      }
+      .bd-header-actions .md-header__option {
+        display: inline-flex !important;
+        align-items: center;
+      }
+      .bd-header-cta--primary {
+        display: none;
+      }
+      .bd-header-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #00bcd4;
+        color: #fff;
+        text-decoration: none;
+        margin-right: 0.5rem;
+        transition: filter 0.2s, transform 0.2s;
+        flex-shrink: 0;
+      }
+      .bd-header-icon-btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+      }
+      .bd-header-icon-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      @media screen and (min-width: 76.25em) {
+        .bd-header-links {
+          display: flex;
+        }
+        .bd-header-cta--primary {
+          display: inline-block;
+        }
+        .bd-header-icon-btn {
+          display: inline-flex;
+        }
+        .bd-header-actions {
+          display: flex !important;
+        }
+      }
+      .bd-header-links a {
+        color: var(--md-default-fg-color);
+        font-weight: 500;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .bd-header-links a:hover {
+        color: #00bcd4;
+      }
+    </style>
+
+    <div class="bd-header-links">
+      <a href="../../../.." data-i18n="header.nav_documentation">Documentation</a>
+    </div>
+
+    <div class="bd-header-actions" aria-label="Header actions">
+      
+        
+          <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+          <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+        
+      
+
+      
+
+    </div>
+
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="OntoBDC - Ontology-Based Datasets &amp; Containers" class="md-nav__button md-logo" aria-label="OntoBDC - Ontology-Based Datasets & Containers" data-md-component="logo">
+      <style>
+.ob-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  gap: 0.5rem;
+}
+html[data-md-color-scheme="slate"] .ob-logo,
+body[data-md-color-scheme="slate"] .ob-logo {
+  color: var(--md-default-fg-color);
+}
+.ob-logo .work {
+  color: #00bcd4;
+}
+.md-nav__title .ob-logo .work {
+  color: #ffffff !important;
+}
+.md-header__button.md-logo {
+  padding: 0.2rem !important;
+}
+.ob-logo-img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+}
+.ob-logo-text {
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+<div class="ob-logo">
+  <img src="../../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" class="ob-logo-img">
+  <span class="ob-logo-text">Onto<span class="work">BDC</span></span>
+</div>
+    </a>
+    OntoBDC - Ontology-Based Datasets & Containers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology-Based Datasets & Containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/what-is-ontobdc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is OntoBDC?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/first-container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/cli-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/element/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Element
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/facade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/presentation-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/state-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../03-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../03-architecture/adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../03-architecture/adr/ADR-0005-globalid-is-element-identifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005 — GlobalId is the Element identifier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/element/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Element identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capabilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-capability/etl-state-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETL state files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-capability/is-satisfied/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capability-reported readiness (is_satisfied)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_4" id="__nav_2_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machines
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    State Machines
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Meaning Suggestion
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Meaning Suggestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime entry point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etl-namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ETL namespace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumption-and-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumption and observation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_5" id="__nav_2_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/argument-matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matching arguments without position
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI main()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/dev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dev
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-command/01-core/graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_6" id="__nav_2_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Layout
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-layout/terminal-surface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Surface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime entry point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etl-namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ETL namespace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumption-and-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumption and observation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a href="../../"><kbd>↑ Back to State Machines</kbd></a></p>
+<h1 id="file-meaning-suggestion-state-machine">File Meaning Suggestion state machine</h1>
+<p>The <strong>File Meaning Suggestion</strong> machine is the path-driven analysis pipeline behind <code>ontobdc context --suggestion</code>. The entire pipeline belongs to the <code>context</code> module.</p>
+<p>Its purpose is to turn the file paths stated by a Container's RO-Crate into progressively richer, reproducible evidence for later semantic classification while keeping each transformation explicit, deterministic where possible, and resumable from persisted state.</p>
+<div class="highlight"><pre><span></span><code>source paths
+  → normalized paths
+  → language-scoped paths
+  → lemmas
+  → token statistics
+  → chunk candidates
+  → accepted chunks
+  → file metadata/type evidence
+  → category candidates
+</code></pre></div>
+<p>The three corpus-analysis states are deliberately separate:</p>
+<div class="highlight"><pre><span></span><code>TOKEN_STATISTICS_COMPUTED   = observations/evidence
+CHUNK_CANDIDATES_GENERATED  = hypotheses
+CHUNKS_EXTRACTED            = accepted lexical units
+</code></pre></div>
+<p>None of them assigns ontology meaning.</p>
+<h2 id="runtime-entry-point">Runtime entry point</h2>
+<div class="highlight"><pre><span></span><code>ontobdc context --suggestion
+ontobdc context --container &lt;id-or-path&gt; --suggestion
+</code></pre></div>
+<p>The command resolves <code>container_path</code>, creates <code>FileMeaningSuggestionStateTransitionHandler</code>, and lets the FSM drive the required capabilities.</p>
+<p>Canonical implementation locations:</p>
+<div class="highlight"><pre><span></span><code>src/ontobdc/context/plugin/command/suggestion.py
+src/ontobdc/context/plugin/machine/file_meaning_suggestion/
+src/ontobdc/context/plugin/capability/transformation/
+</code></pre></div>
+<h2 id="state-sequence">State sequence</h2>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; undefined
+    undefined --&gt; path_normalized
+    path_normalized --&gt; path_language_identified
+    path_language_identified --&gt; path_lemmatized
+    path_lemmatized --&gt; token_statistics_computed
+    token_statistics_computed --&gt; chunk_candidates_generated
+    chunk_candidates_generated --&gt; chunks_extracted
+    chunks_extracted --&gt; file_metadata_extracted
+    file_metadata_extracted --&gt; category_candidates_found
+    category_candidates_found --&gt; [*]</code></pre>
+<div class="highlight"><pre><span></span><code>UNDEFINED
+→ PATH_NORMALIZED
+→ PATH_LANGUAGE_IDENTIFIED
+→ PATH_LEMMATIZED
+→ TOKEN_STATISTICS_COMPUTED
+→ CHUNK_CANDIDATES_GENERATED
+→ CHUNKS_EXTRACTED
+→ FILE_METADATA_EXTRACTED
+→ CATEGORY_CANDIDATES_FOUND
+</code></pre></div>
+<h2 id="etl-namespace">ETL namespace</h2>
+<p>All durable events produced by this machine use the <code>context</code> namespace. The filename is always the exact runtime <code>state.value</code>, including its leading and trailing <code>__</code>, plus the event extension:</p>
+<div class="highlight"><pre><span></span><code>&lt;container&gt;/.__ontobdc__/etl/context/suggestion/file/&lt;state.value&gt;.json
+</code></pre></div>
+<p>Therefore the chain is:</p>
+<div class="highlight"><pre><span></span><code>__path_normalized__.json
+__path_language_identified__.json
+__path_lemmatized__.json
+__token_statistics_computed__.json
+__chunk_candidates_generated__.json
+__chunks_extracted__.json
+__file_metadata_extracted__.json
+</code></pre></div>
+<p>A downstream capability consumes the persisted upstream event rather than silently rerunning earlier transformations.</p>
+<h2 id="resumption-and-observation">Resumption and observation</h2>
+<p><code>FileMeaningSuggestionStateEvaluatorAdapter</code> derives state order from the YAML. For each target state it resolves the matching capability by ID:</p>
+<div class="highlight"><pre><span></span><code>org.ontobdc.suggest.plugin.capability.transformation.target.&lt;state&gt;
+</code></pre></div>
+<p>and asks whether the state is already satisfied. A capability owns the logic for validating its own durable evidence, including the expected event shape, source snapshot and algorithm version.</p>
+<p>Typical invalidation inputs are:</p>
+<div class="highlight"><pre><span></span><code>ro-crate-hash
+normalization-version
+language-identification-version
+lemmatization-version
+token-statistics-version
+chunk-candidate-generation-version
+chunk-extraction-version
+</code></pre></div>
+<p>If an upstream snapshot or transformation version changes, dependent downstream states are stale.</p>
+<h1 id="state-reference">State reference</h1>
+<h2 id="undefined"><code>UNDEFINED</code></h2>
+<p>Initial condition. No event is written. It means the evaluator cannot prove the first durable state is already satisfied.</p>
+<h2 id="path_normalized"><code>PATH_NORMALIZED</code></h2>
+<h3 id="purpose">Purpose</h3>
+<p>Create a deterministic textual surface from every file path stated by the Container RO-Crate.</p>
+<h3 id="current-rules">Current rules</h3>
+<p>The standard transformation:</p>
+<ol>
+<li>removes the extension;</li>
+<li>applies Unicode NFKC normalization;</li>
+<li>case-folds;</li>
+<li>converts path separators, underscores and hyphens into spaces;</li>
+<li>removes configured punctuation;</li>
+<li>collapses whitespace;</li>
+<li>trims the result.</li>
+</ol>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>4.3_NOVO-CÔMODO_(FUNDAÇÃO_EM_SAPATA).dwg
+</code></pre></div>
+<p>becomes approximately:</p>
+<div class="highlight"><pre><span></span><code>4.3 novo cômodo fundação em sapata
+</code></pre></div>
+<h3 id="persisted-evidence">Persisted evidence</h3>
+<p>At minimum:</p>
+<div class="highlight"><pre><span></span><code>state
+container_path
+ro-crate-hash
+normalization-version
+file_count
+files[].source_path
+files[].normalized_path
+</code></pre></div>
+<h3 id="boundary-consequence">Boundary consequence</h3>
+<p>Normalization can erase punctuation boundaries. If a later chunking policy needs those boundaries, the upstream representation must explicitly preserve them. Downstream code must not pretend erased punctuation is still known.</p>
+<h3 id="explicit-non-responsibilities">Explicit non-responsibilities</h3>
+<p>No language identification, lemmatization, chunking, embeddings, ontology lookup or semantic inference occurs here.</p>
+<h2 id="path_language_identified"><code>PATH_LANGUAGE_IDENTIFIED</code></h2>
+<h3 id="purpose_1">Purpose</h3>
+<p>Identify the language of each normalized path so later language-sensitive processing uses the correct pipeline.</p>
+<h3 id="input">Input</h3>
+<p><code>PATH_NORMALIZED</code> event.</p>
+<h3 id="current-mechanism">Current mechanism</h3>
+<p>Stanza multilingual language identification with OntoBDC language mapping, currently including:</p>
+<div class="highlight"><pre><span></span><code>en → en
+pt → pt-br
+</code></pre></div>
+<h3 id="output">Output</h3>
+<p>Each file entry gains <code>language</code>; the event also records the identification implementation/version.</p>
+<h3 id="explicit-non-responsibilities_1">Explicit non-responsibilities</h3>
+<p>No translation, lemmatization, chunking or semantic inference.</p>
+<h2 id="path_lemmatized"><code>PATH_LEMMATIZED</code></h2>
+<h3 id="purpose_2">Purpose</h3>
+<p>Reduce normalized path text to a canonical sequence of lemmas.</p>
+<h3 id="input_1">Input</h3>
+<p><code>PATH_LANGUAGE_IDENTIFIED</code> event.</p>
+<h3 id="current-mechanism_1">Current mechanism</h3>
+<p>Language-specific Stanza pipeline:</p>
+<div class="highlight"><pre><span></span><code>tokenize,mwt,pos,lemma
+</code></pre></div>
+<p>Punctuation tokens are omitted from the resulting lemma string. Lemmas are normalized to lower case and joined in original lexical order.</p>
+<h3 id="output_1">Output</h3>
+<p>Each file entry gains a <code>lemma</code>, for example:</p>
+<div class="highlight"><pre><span></span><code>novo cômodo isolar fundação em sapata
+</code></pre></div>
+<p>The event records <code>lemmatization-version</code>.</p>
+<h3 id="why-it-exists">Why it exists</h3>
+<p>Later statistics should operate on stable lexical forms rather than treat every inflection as unrelated evidence.</p>
+<h3 id="explicit-non-responsibilities_2">Explicit non-responsibilities</h3>
+<p>It does not decide which tokens constitute one unit and does not compute corpus statistics.</p>
+<h2 id="token_statistics_computed"><code>TOKEN_STATISTICS_COMPUTED</code></h2>
+<h3 id="purpose_3">Purpose</h3>
+<p>Measure the lemmatized corpus while preserving token order and immediate context. This is the evidence-building stage.</p>
+<h3 id="input_2">Input</h3>
+<p><code>PATH_LEMMATIZED</code> event with, per eligible file:</p>
+<div class="highlight"><pre><span></span><code>source_path
+normalized_path
+language
+lemma
+</code></pre></div>
+<h3 id="token-sequence">Token sequence</h3>
+<p>The canonical sequence is derived deterministically from the lemma representation. For:</p>
+<div class="highlight"><pre><span></span><code>fundação em sapata
+</code></pre></div>
+<p>we obtain:</p>
+<div class="highlight"><pre><span></span><code>["fundação", "em", "sapata"]
+</code></pre></div>
+<p>Order is part of the evidence.</p>
+<h3 id="corpus-statistics">Corpus statistics</h3>
+<p>At minimum:</p>
+<div class="highlight"><pre><span></span><code>source_record_count
+token_count
+unique_token_count
+unique_lemma_path_count
+language_distribution
+</code></pre></div>
+<h3 id="per-token-statistics">Per-token statistics</h3>
+<p>At minimum:</p>
+<div class="highlight"><pre><span></span><code>count
+file_frequency
+path_frequency
+left_neighbors
+right_neighbors
+</code></pre></div>
+<h4 id="count"><code>count</code></h4>
+<p>Total token occurrences across all records.</p>
+<h4 id="file_frequency"><code>file_frequency</code></h4>
+<p>Number of distinct file records containing the token.</p>
+<h4 id="path_frequency"><code>path_frequency</code></h4>
+<p>Number of distinct lemmatized paths containing the token.</p>
+<p>This distinction is intentional. A DWG and PDF may be two physical files representing one linguistic path:</p>
+<div class="highlight"><pre><span></span><code>file_frequency = 2
+path_frequency = 1
+</code></pre></div>
+<h3 id="immediate-neighbors">Immediate neighbors</h3>
+<p>For:</p>
+<div class="highlight"><pre><span></span><code>fundação em sapata
+</code></pre></div>
+<p>the state records evidence equivalent to:</p>
+<div class="highlight"><pre><span></span><code>fundação.right_neighbors["em"] += 1
+em.left_neighbors["fundação"] += 1
+em.right_neighbors["sapata"] += 1
+sapata.left_neighbors["em"] += 1
+</code></pre></div>
+<p>Optional analytical markers such as <code>__BOS__</code> and <code>__EOS__</code> can represent sequence boundaries without becoming source tokens.</p>
+<h3 id="why-neighbors-matter">Why neighbors matter</h3>
+<p>Frequency says what is common. Neighbor statistics say what repeatedly occurs together.</p>
+<p>Stable transitions such as:</p>
+<div class="highlight"><pre><span></span><code>fundação → em → sapata
+</code></pre></div>
+<p>provide evidence for a later candidate without already declaring a chunk.</p>
+<h3 id="function-words-remain">Function words remain</h3>
+<p>Prepositions/articles must not be discarded from the canonical evidence because valid technical expressions depend on them:</p>
+<div class="highlight"><pre><span></span><code>fundação em sapata
+poço de ventilação
+quadro de distribuição
+rede de água fria
+</code></pre></div>
+<h3 id="identifier-like-tokens">Identifier-like tokens</h3>
+<p>Drawing numbers, revisions and similar tokens can be marked for later boundary treatment, but the statistics stage should not silently destroy observations.</p>
+<h3 id="derived-metrics">Derived metrics</h3>
+<p>Conditional probabilities or association metrics may be calculated from canonical counts, but raw counts remain the reproducible source evidence.</p>
+<h3 id="why-this-is-a-separate-state">Why this is a separate state</h3>
+<p>These statistics can support multiple candidate policies. Keeping them durable means changing chunk-candidate logic does not require rerunning path normalization, language identification and lemmatization.</p>
+<h3 id="explicit-non-responsibilities_3">Explicit non-responsibilities</h3>
+<p>No chunk acceptance, embedding generation, vector comparison, ontology lookup, synonym merging, translation or LLM invocation.</p>
+<h2 id="chunk_candidates_generated"><code>CHUNK_CANDIDATES_GENERATED</code></h2>
+<h3 id="purpose_4">Purpose</h3>
+<p>Materialize plausible contiguous multi-token expressions as explicit hypotheses and attach all evidence required for later promotion.</p>
+<p>A candidate is not an accepted chunk.</p>
+<h3 id="input_3">Input</h3>
+<ul>
+<li>ordered lemmatized token sequences;</li>
+<li><code>TOKEN_STATISTICS_COMPUTED</code> evidence;</li>
+<li>source/path identity and provenance.</li>
+</ul>
+<h3 id="candidate-generation">Candidate generation</h3>
+<p>The initial deterministic design uses contiguous n-grams, typically lengths <code>2..4</code>.</p>
+<p>For:</p>
+<div class="highlight"><pre><span></span><code>fundação em sapata
+</code></pre></div>
+<p>observed spans include:</p>
+<div class="highlight"><pre><span></span><code>fundação em
+em sapata
+fundação em sapata
+</code></pre></div>
+<p>The state may filter weak boundaries, but it may not synthesize skipped-token phrases that were never contiguous observations.</p>
+<h3 id="function-words-and-boundaries">Function words and boundaries</h3>
+<p>Function words are valid inside a candidate. A deterministic boundary policy may treat leading/trailing function words as weaker spans without erasing the underlying evidence.</p>
+<p>Identifier-like tokens can act as explicit boundaries when the configured/versioned policy says so.</p>
+<h3 id="candidate-evidence">Candidate evidence</h3>
+<p>Each candidate should retain at least:</p>
+<div class="highlight"><pre><span></span><code>language
+lemma
+tokens
+length
+count
+file_frequency
+path_frequency
+occurrences
+left-boundary evidence
+right-boundary evidence
+</code></pre></div>
+<p>Optional deterministic metrics include continuation probability, PMI/NPMI or boundary stability, provided formulas and versions are documented.</p>
+<h3 id="traceability">Traceability</h3>
+<p>Every candidate must be traceable to exact source occurrences, typically with:</p>
+<div class="highlight"><pre><span></span><code>source_path
+start_token
+end_token
+</code></pre></div>
+<h3 id="why-it-is-separate-from-token-statistics">Why it is separate from token statistics</h3>
+<p>Token statistics describe individual tokens and local transitions. Candidate generation creates one object for the exact expression being evaluated later.</p>
+<p>It converts observations into hypotheses while preserving their evidence.</p>
+<h3 id="explicit-non-responsibilities_4">Explicit non-responsibilities</h3>
+<p>No chunk acceptance, ontology meaning, embeddings, cosine similarity, RDF semantic assertions, translation, semantic merging or LLM invocation.</p>
+<h2 id="chunks_extracted"><code>CHUNKS_EXTRACTED</code></h2>
+<h3 id="purpose_5">Purpose</h3>
+<p>Promote supported candidate hypotheses to accepted textual units under an explicit, deterministic and versioned policy.</p>
+<h3 id="input_4">Input</h3>
+<div class="highlight"><pre><span></span><code>.__ontobdc__/etl/context/suggestion/file/__chunk_candidates_generated__.json
+</code></pre></div>
+<p>The input event must be current for the Container snapshot and carry valid candidate-generation provenance.</p>
+<h3 id="candidate-contract">Candidate contract</h3>
+<p>The current extraction implementation expects:</p>
+<div class="highlight"><pre><span></span><code>lemma
+language
+tokens
+length
+count
+file_frequency
+path_frequency
+occurrences
+</code></pre></div>
+<p>and validates consistency such as:</p>
+<div class="highlight"><pre><span></span><code>count &gt;= file_frequency &gt;= path_frequency
+length == len(tokens)
+length &gt;= 2
+</code></pre></div>
+<h3 id="current-promotion-policy">Current promotion policy</h3>
+<p>Version:</p>
+<div class="highlight"><pre><span></span><code>frequency-threshold-1.0.0
+</code></pre></div>
+<p>Thresholds:</p>
+<div class="highlight"><pre><span></span><code>count &gt;= 2
+file_frequency &gt;= 2
+path_frequency &gt;= 1
+</code></pre></div>
+<p>This intentionally allows a phrase represented by paired formats to become a chunk even when it appears in only one unique path.</p>
+<h3 id="stable-chunk-identity">Stable chunk identity</h3>
+<p>An accepted chunk receives a deterministic <code>chunk_id</code> derived from language plus canonical lemma using SHA-256:</p>
+<div class="highlight"><pre><span></span><code>language + NUL + lemma
+  → SHA-256
+  → chunk-&lt;digest&gt;
+</code></pre></div>
+<p>Identity does not depend on discovery order.</p>
+<h3 id="evidence-is-retained">Evidence is retained</h3>
+<p>Promotion does not discard candidate provenance. The chunk remains explainable as an accepted lexical unit with the evidence that supported its promotion.</p>
+<h3 id="deterministic-ordering">Deterministic ordering</h3>
+<p>Current ordering is:</p>
+<ol>
+<li>descending <code>path_frequency</code>;</li>
+<li>descending <code>file_frequency</code>;</li>
+<li>descending <code>count</code>;</li>
+<li>descending token length;</li>
+<li>language;</li>
+<li>lemma.</li>
+</ol>
+<h3 id="output_2">Output</h3>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"__chunks_extracted__"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chunk-extraction-version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chunks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"configuration"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"frequency-threshold-1.0.0"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"min_occurrence_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"min_file_frequency"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"min_path_frequency"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="what-acceptance-means">What acceptance means</h3>
+<p>An accepted chunk means:</p>
+<blockquote>
+<p>under the current versioned corpus policy, this contiguous expression is strong enough to be treated as one lexical unit downstream.</p>
+</blockquote>
+<p>It does <strong>not</strong> mean that an ontology concept has already been assigned.</p>
+<h3 id="explicit-non-responsibilities_5">Explicit non-responsibilities</h3>
+<p>No embeddings, vector similarity, ontology query, RDF reasoning, LLM inference or semantic category assertion.</p>
+<h2 id="file_metadata_extracted"><code>FILE_METADATA_EXTRACTED</code></h2>
+<h3 id="purpose_6">Purpose</h3>
+<p>Collect technical evidence about each file independently of path linguistics.</p>
+<h3 id="current-evidence">Current evidence</h3>
+<p>At least:</p>
+<div class="highlight"><pre><span></span><code>name
+contentSize
+dateModified
+dateCreated (when available)
+MIME
+specific type evaluation
+</code></pre></div>
+<p>MIME is inferred from the path. More specific file typing is delegated to discovered typification strategies rather than hardcoded into the capability.</p>
+<h3 id="relationship-to-chunks">Relationship to chunks</h3>
+<p>Chunks describe accepted lexical units from paths. File metadata/type evaluation describes the files themselves. Both can later support semantic category matching.</p>
+<h3 id="explicit-non-responsibility">Explicit non-responsibility</h3>
+<p>It does not itself assign ontology meaning.</p>
+<h2 id="category_candidates_found"><code>CATEGORY_CANDIDATES_FOUND</code></h2>
+<h3 id="purpose_7">Purpose</h3>
+<p>Represent semantic category candidates after the pipeline has accumulated lexical and technical file evidence.</p>
+<h3 id="current-boundary">Current boundary</h3>
+<p>The state is declared in the FSM vocabulary/YAML, but semantic category matching must not be documented as implemented until its capability exists and is executable in the current build.</p>
+<h3 id="evidence-available-to-this-future-stage">Evidence available to this future stage</h3>
+<div class="highlight"><pre><span></span><code>normalized path
+language
+lemma
+token statistics
+chunk candidates
+accepted chunks
+file metadata
+MIME/type evaluation
+</code></pre></div>
+<p>Accepted chunks are the lexical units that a later semantic matcher can compare against ontology labels, aliases or a compatible vector space. That mapping is a different responsibility from chunk discovery.</p>
+<h1 id="why-the-three-corpus-states-exist">Why the three corpus states exist</h1>
+<p>The distinction can be summarized as:</p>
+<div class="highlight"><pre><span></span><code>observation → hypothesis → accepted lexical unit
+</code></pre></div>
+<h3 id="token-evidence">Token evidence</h3>
+<div class="highlight"><pre><span></span><code>"fundação" occurs N times
+"fundação" is followed by "em" N times
+"em" is followed by "sapata" N times
+</code></pre></div>
+<h3 id="candidate-hypothesis">Candidate hypothesis</h3>
+<div class="highlight"><pre><span></span><code>"fundação em sapata"
+</code></pre></div>
+<p>is materialized as one candidate with occurrence/frequency/boundary evidence.</p>
+<h3 id="accepted-chunk">Accepted chunk</h3>
+<p>The extraction policy evaluates that candidate. If it passes, it becomes a stable lexical unit with a deterministic identity.</p>
+<p>The intermediate states matter because they make the decision traceable and allow candidate/extraction policies to evolve without destroying upstream evidence.</p>
+<h1 id="provenance-and-invalidation">Provenance and invalidation</h1>
+<p>Every derived state is relative to both the Container snapshot and the algorithm versions that produced it.</p>
+<p>A capability should reject stale evidence when, for example:</p>
+<ul>
+<li>current <code>ro-crate-hash</code> differs from the recorded hash;</li>
+<li>its own algorithm/policy version differs from the recorded version;</li>
+<li>an immediately upstream event is absent or structurally invalid.</li>
+</ul>
+<h1 id="idempotency">Idempotency</h1>
+<p>A deterministic transformation rebuilds a complete event from canonical upstream evidence. It does not append blindly to the previous event.</p>
+<p>Re-running token statistics against identical input must not double counts.</p>
+<h1 id="atomic-writes">Atomic writes</h1>
+<p>Persisted state events should be written to a temporary file and atomically replaced. The basename remains the exact <code>state.value</code>:</p>
+<div class="highlight"><pre><span></span><code>.&lt;state.value&gt;.json.tmp
+    → replace
+&lt;state.value&gt;.json
+</code></pre></div>
+<p>so readers never observe half-written JSON.</p>
+<h1 id="semantic-boundary">Semantic boundary</h1>
+<p>These are lexical/statistical statements:</p>
+<div class="highlight"><pre><span></span><code>"fundação" is frequent
+"fundação" is often followed by "em"
+"fundação em sapata" is a candidate
+"fundação em sapata" is an accepted chunk
+</code></pre></div>
+<p>This is semantic:</p>
+<div class="highlight"><pre><span></span><code>"fundação em sapata" corresponds to &lt;ontology concept&gt;
+</code></pre></div>
+<p>Corpus evidence and lexical acceptance do not imply ontology identity.</p>
+<h1 id="worked-example">Worked example</h1>
+<p>Assume paired file representations produce lemmatized paths conceptually containing:</p>
+<div class="highlight"><pre><span></span><code>novo cômodo
+novo cômodo isolado fundação em sapata
+poço de ventilação
+recomposição estrutural cômodo
+</code></pre></div>
+<p>Token statistics reveal repeated tokens and transitions such as:</p>
+<div class="highlight"><pre><span></span><code>fundação → em
+em → sapata
+poço → de
+de → ventilação
+</code></pre></div>
+<p>Candidate generation materializes phrases such as:</p>
+<div class="highlight"><pre><span></span><code>novo cômodo
+cômodo isolado
+fundação em sapata
+poço de ventilação
+recomposição estrutural
+</code></pre></div>
+<p>Each candidate retains source occurrences and separate file/path frequencies.</p>
+<p>Chunk extraction then applies the explicit promotion policy. A phrase can validly have:</p>
+<div class="highlight"><pre><span></span><code>count = 2
+file_frequency = 2
+path_frequency = 1
+</code></pre></div>
+<p>when DWG and PDF are two representations of one unique path.</p>
+<h1 id="rule-for-future-agents">Rule for future agents</h1>
+<p>Do not collapse state responsibilities merely because multiple metrics can be computed in one CPU pass. A state boundary defines a persisted contract, not a loop boundary.</p>
+<p>Likewise, do not put semantic inference inside lexical chunk extraction. If semantic evidence is added later, keep it in the semantic stage and retain lexical evidence independently.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../../../../02-concepts/state-machines/">State machines</a></li>
+<li><a href="../../../02-capability/etl-state-files/">ETL state files</a></li>
+<li><a href="../../../02-capability/is-satisfied/">Capability-reported readiness (<code>is_satisfied</code>)</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+<div class="bd-section bd-footer" id="empresa" style="margin-top: 4rem;">
+<div class="bd-footer__inner">
+<div class="bd-footer__top" style="border-bottom: none; padding-bottom: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+<div class="bd-footer__brand" style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+<div class="ob-logo" style="font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; text-decoration: none; gap: 0.5rem;">
+  <img src="../../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" style="height: 50px; width: auto;">
+  <span class="ob-logo-text">Onto<span style="color: #00bcd4;">BDC</span></span>
+</div>
+<div class="bd-footer__social" aria-label="Social links" style="display: flex; gap: 0.5rem;">
+<a class="bd-footer__icon" href="https://github.com/OntoBDC" target="_blank" rel="noopener" aria-label="GitHub">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.36 22.93c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.2-3.09-.12-.3-.52-1.47.12-3.07 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.64 1.6.24 2.77.12 3.07.75.8 1.2 1.83 1.2 3.09 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+</a>
+</div>
+</div>
+<style>
+  .bd-footer {
+    background: #11151a;
+    color: #fff;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 2rem max(1.2rem, calc((100vw - 1120px) / 2));
+  }
+  .bd-footer__inner { max-width: 1120px; margin: 0 auto; }
+  .bd-footer__icon { color: #fff; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; }
+  .bd-footer__icon svg { width: 1.25rem; height: 1.25rem; }
+  .bd-footer__meta { color: #aaa; }
+  .bd-footer__link { color: #ccc; text-decoration: none; }
+  .bd-footer__sep { margin: 0 0.4rem; opacity: 0.5; }
+  @media (max-width: 768px) {
+    .bd-footer-mobile-wrap {
+      flex-direction: column;
+      align-items: flex-start !important;
+      text-align: left !important;
+      gap: 1rem !important;
+      width: 100%;
+    }
+    .bd-footer-mobile-wrap > div {
+      align-items: flex-start !important;
+      text-align: left !important;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+<div class="bd-footer__meta bd-footer-mobile-wrap" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; text-align: right; word-break: break-word;">
+<div>
+  <span class="bd-footer__copyright" data-i18n="footer.copyright">© OntoBDC Foundation · 2026</span>
+</div>
+<div style="font-size: 0.8rem; color: #888; display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end;">
+  <span data-i18n="footer.maintained_prefix">OntoBDC is proudly created and maintained by</span>
+  <a href="https://brasidata.com" target="_blank" rel="noopener" style="color: #ccc; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s;">
+    <img src="../../../../assets/images/brasidata-logo.png" alt="Brasidata Logo" style="height: 1.2em; width: auto; margin-right: 0; padding-right: 0;">
+    <strong style="color: #ccc; margin-left: 0; padding-left: 0;">BrasiDATA</strong>
+  </a>
+  <span>🇧🇷</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.top"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

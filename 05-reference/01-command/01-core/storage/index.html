@@ -1,0 +1,2758 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ontology-Based Datasets & Containers">
+      
+      
+        <meta name="author" content="Elias M. P. Junior">
+      
+      
+        <link rel="canonical" href="https://docs.ontobdc.org/05-reference/01-command/01-core/storage/">
+      
+      
+        <link rel="prev" href="../cli/">
+      
+      
+        <link rel="next" href="../context/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>storage - OntoBDC - Ontology-Based Datasets & Containers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#storage-commands" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+
+
+  
+  
+  
+  
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="OntoBDC - Ontology-Based Datasets &amp; Containers" class="md-header__button md-logo" aria-label="OntoBDC - Ontology-Based Datasets & Containers" data-md-component="logo">
+      <style>
+.ob-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  gap: 0.5rem;
+}
+html[data-md-color-scheme="slate"] .ob-logo,
+body[data-md-color-scheme="slate"] .ob-logo {
+  color: var(--md-default-fg-color);
+}
+.ob-logo .work {
+  color: #00bcd4;
+}
+.md-nav__title .ob-logo .work {
+  color: #ffffff !important;
+}
+.md-header__button.md-logo {
+  padding: 0.2rem !important;
+}
+.ob-logo-img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+}
+.ob-logo-text {
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+<div class="ob-logo">
+  <img src="../../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" class="ob-logo-img">
+  <span class="ob-logo-text">Onto<span class="work">BDC</span></span>
+</div>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OntoBDC - Ontology-Based Datasets & Containers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              storage
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .bd-header-links {
+        display: none;
+        margin-left: auto;
+        margin-right: 1.5rem;
+        gap: 1.5rem;
+        align-items: center;
+        height: 100%;
+      }
+      .bd-header-actions {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        height: 100%;
+      }
+      .bd-header-actions .md-header__option {
+        display: inline-flex !important;
+        align-items: center;
+      }
+      .bd-header-cta--primary {
+        display: none;
+      }
+      .bd-header-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #00bcd4;
+        color: #fff;
+        text-decoration: none;
+        margin-right: 0.5rem;
+        transition: filter 0.2s, transform 0.2s;
+        flex-shrink: 0;
+      }
+      .bd-header-icon-btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+      }
+      .bd-header-icon-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      @media screen and (min-width: 76.25em) {
+        .bd-header-links {
+          display: flex;
+        }
+        .bd-header-cta--primary {
+          display: inline-block;
+        }
+        .bd-header-icon-btn {
+          display: inline-flex;
+        }
+        .bd-header-actions {
+          display: flex !important;
+        }
+      }
+      .bd-header-links a {
+        color: var(--md-default-fg-color);
+        font-weight: 500;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .bd-header-links a:hover {
+        color: #00bcd4;
+      }
+    </style>
+
+    <div class="bd-header-links">
+      <a href="../../../.." data-i18n="header.nav_documentation">Documentation</a>
+    </div>
+
+    <div class="bd-header-actions" aria-label="Header actions">
+      
+        
+          <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+          <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+        
+      
+
+      
+
+    </div>
+
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="OntoBDC - Ontology-Based Datasets &amp; Containers" class="md-nav__button md-logo" aria-label="OntoBDC - Ontology-Based Datasets & Containers" data-md-component="logo">
+      <style>
+.ob-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  gap: 0.5rem;
+}
+html[data-md-color-scheme="slate"] .ob-logo,
+body[data-md-color-scheme="slate"] .ob-logo {
+  color: var(--md-default-fg-color);
+}
+.ob-logo .work {
+  color: #00bcd4;
+}
+.md-nav__title .ob-logo .work {
+  color: #ffffff !important;
+}
+.md-header__button.md-logo {
+  padding: 0.2rem !important;
+}
+.ob-logo-img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+}
+.ob-logo-text {
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+<div class="ob-logo">
+  <img src="../../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" class="ob-logo-img">
+  <span class="ob-logo-text">Onto<span class="work">BDC</span></span>
+</div>
+    </a>
+    OntoBDC - Ontology-Based Datasets & Containers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology-Based Datasets & Containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/what-is-ontobdc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is OntoBDC?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/first-container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../01-getting-started/cli-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/element/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Element
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/facade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/presentation-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../02-concepts/state-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../03-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../03-architecture/adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../03-architecture/adr/ADR-0005-globalid-is-element-identifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005 — GlobalId is the Element identifier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../element/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Element identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capabilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-capability/etl-state-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETL state files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-capability/is-satisfied/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capability-reported readiness (is_satisfied)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_4" id="__nav_2_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machines
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    State Machines
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-state-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-state-machines/01-context/file-meaning-suggestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Meaning Suggestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_5" id="__nav_2_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../argument-matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matching arguments without position
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI main()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#base-list-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        base — list containers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-component-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        help — component help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ct_create-create-a-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ct_create — create a container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ds_create-create-a-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ds_create — create a dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delete-remove-a-container-from-the-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete — remove a container from the index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_update-update-a-registered-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_update — update a registered container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_attach-attach-an-imported-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_attach — attach an imported container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_tree-container-tree-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_tree — container tree view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_element_tree-element-tree-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_element_tree — element tree view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#element-list-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        element — list elements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explore-explore-elements-interactively" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        explore — explore elements interactively
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#element_explore_one-explore-a-single-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        element_explore_one — explore a single element
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dev
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_6" id="__nav_2_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Layout
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-layout/terminal-surface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Surface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#base-list-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        base — list containers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-component-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        help — component help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ct_create-create-a-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ct_create — create a container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ds_create-create-a-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ds_create — create a dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delete-remove-a-container-from-the-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        delete — remove a container from the index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_update-update-a-registered-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_update — update a registered container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_attach-attach-an-imported-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_attach — attach an imported container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_tree-container-tree-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_tree — container tree view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container_element_tree-element-tree-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        container_element_tree — element tree view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#element-list-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        element — list elements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explore-explore-elements-interactively" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        explore — explore elements interactively
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#element_explore_one-explore-a-single-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        element_explore_one — explore a single element
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a href="../../">↑ UP</a></p>
+<h1 id="storage-commands"><code>storage</code> commands</h1>
+<p>The <code>storage</code> component owns containers, datasets, the storage index, and the read-only views over a container's elements. It publishes the largest command set in the CLI.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical component</td>
+<td><code>storage</code></td>
+</tr>
+<tr>
+<td>Plugin directory</td>
+<td><code>src/ontobdc/storage/plugin/command/</code></td>
+</tr>
+<tr>
+<td>Routing token</td>
+<td><code>storage</code></td>
+</tr>
+<tr>
+<td>Commands</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>Two conventions apply to every command on this page:</p>
+<ul>
+<li><strong><code>accepts()</code> sees the <code>storage</code> token, <code>check()</code> does not.</strong> Routing consumes the component token, so <code>accepts()</code> matches <code>["storage", "--container", "&lt;id&gt;"]</code> while <code>check()</code> matches <code>["--container", "&lt;id&gt;"]</code>. The argument counts below reflect that difference.</li>
+<li><strong><code>--container</code> and <code>--container-id</code> are not always interchangeable.</strong> Most commands accept both, <code>--container</code> additionally accepting a filesystem path; <code>element</code>, <code>explore</code> and <code>container_attach</code> are the exceptions noted in their sections.</li>
+</ul>
+<p>Container selectors are resolved by <code>ContainerIdStrategy</code> or by <code>get_registered_container_location()</code>, which is tried with the raw identifier first and then with the value returned by <code>normalize_container_id()</code>.</p>
+<h2 id="base-list-containers"><code>base</code> — list containers</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>base</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageBaseCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/base.py"><code>storage/plugin/command/base.py</code></a></td>
+</tr>
+<tr>
+<td><code>depends_on</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>ListCommandResponse</code>, or <code>ExceptionCommandResponse</code> on failure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> matches <code>storage</code> alone, or <code>storage</code> followed by <code>--list</code>/<code>-l</code>.</p>
+<p><strong>Execution.</strong> Loads the storage index through <code>LoadedStorageGraph(get_storage_file())</code> and returns <code>storage_graph.list_containers()</code> under the <code>containers</code> key. Any exception raised while reading <code>storage.ttl</code> is converted into an <code>ExceptionCommandResponse</code> carrying <code>{"containers": [], "error": …}</code> — a corrupt index reports itself instead of raising.</p>
+<h2 id="help-component-help"><code>help</code> — component help</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>help</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageHelpCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/help.py"><code>storage/plugin/command/help.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>HelpCommandResponse</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> matches <code>storage</code> followed by <code>--help</code> or <code>-h</code>.</p>
+<p><strong>Execution.</strong> Rebuilds the help document at runtime from metadata: <code>CommandLoader("storage", …).get_all()</code> is walked, every command except <code>base</code> contributes its <strong>first</strong> argument entry — the joined <code>accepts</code> list becomes the option key, its <code>description</code> the option text, and its <code>usage</code> an entry in the usage map — and the help command appends its own entry last. Because only <code>arguments[0]</code> is read, a command's secondary flags do not appear as separate options here.</p>
+<h2 id="ct_create-create-a-container"><code>ct_create</code> — create a container</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>ct_create</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageCreateCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/container/create.py"><code>storage/plugin/command/container/create.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Whatever <code>ContainerCreateStateTransitionHandler.execute()</code> returns</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>Container create</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> matches <code>storage --create …</code> with more than two tokens.</p>
+<p><strong>Validation.</strong> <code>check()</code> requires exactly <code>["--create", "&lt;path&gt;"]</code>, deletes any inherited <code>dataset_path</code>, and writes the given path to <code>container_path</code>. Deleting <code>dataset_path</code> is what keeps this command from being reinterpreted as a dataset creation by the state machine.</p>
+<p><strong>Execution.</strong> Delegates to <code>ContainerCreateStateTransitionHandler</code>.</p>
+<h2 id="ds_create-create-a-dataset"><code>ds_create</code> — create a dataset</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>ds_create</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>DatasetCreateCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/dataset/create.py"><code>storage/plugin/command/dataset/create.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Whatever <code>DatasetCreateStateTransitionHandler.execute()</code> returns</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>Dataset create</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> requires exactly five tokens: <code>storage</code>, a container flag, a non-empty selector, <code>--create</code>, and a non-empty dataset path. The same <code>--create</code> flag therefore selects <code>ct_create</code> or <code>ds_create</code> purely by argument shape — a container selector before <code>--create</code> picks this command.</p>
+<p><strong>Validation.</strong> <code>check()</code> clears <code>container</code>, <code>container_id</code>, <code>container_path</code> and <code>dataset_path</code>, writes the selector under the parameter derived from the flag (<code>--container-id</code> → <code>container_id</code>, <code>--container</code> → <code>container</code>), and runs <code>ContainerIdStrategy</code>. An unresolved selector raises <code>CliCommandArgumentException</code>.</p>
+<p>The dataset path is then resolved by <code>_resolve_dataset_path()</code>, which accepts a value <strong>only</strong> when it names a single direct child directory of the container. It rejects the container path itself, any path outside the container, any nested path with more than one component, and an existing non-directory. Any of those raises <code>CliCommandArgumentException</code>.</p>
+<h2 id="delete-remove-a-container-from-the-index"><code>delete</code> — remove a container from the index</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>delete</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageDeleteCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/container/delete.py"><code>storage/plugin/command/container/delete.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>CommandResponse</code> — success and failure share the type</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> matches <code>storage --delete …</code>; <code>check()</code> requires exactly <code>["--delete", "&lt;container-id&gt;"]</code>.</p>
+<p><strong>Execution.</strong> The identifier is normalized, then <code>_resolve_container_subject()</code> scans the index for a subject typed <code>obdc:DataContainer</code> whose <code>dcterms:identifier</code> values contain it. An unregistered identifier produces a failure response, not an exception. When found, every triple where the subject appears as subject <strong>or</strong> as object is removed and the graph is saved through <code>StorageGraphFileRepository</code>.</p>
+<p>This command only edits the storage index. It does not touch the container directory on disk.</p>
+<p>The module resolves the <code>obdc</code> namespace through <code>UnsetProjectRootConfigDataAdapter</code> at import time on purpose: command discovery (<code>ontobdc --help</code>, <code>ontobdc storage --help</code>) imports this module before any project root exists, and only <code>run()</code> needs a real one.</p>
+<h2 id="container_update-update-a-registered-container"><code>container_update</code> — update a registered container</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>container_update</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageUpdateCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/container/update.py"><code>storage/plugin/command/container/update.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Whatever <code>ContainerUpdateStateTransitionHandler.execute()</code> returns</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>Container update</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> matches exactly <code>["storage", "--update"]</code>, or four tokens of the form <code>storage &lt;container flag&gt; &lt;id&gt; --update</code>. The trailing <code>--update</code> is mandatory: the bare <code>storage --container &lt;id&gt;</code> form once aliased to this command and now belongs to <code>container_tree</code>.</p>
+<p><strong>Validation.</strong> With no explicit selector, <code>check()</code> reads <code>container_id</code> from the context — the value the parameter stage derives from the working directory — and raises <code>CliCommandArgumentException</code> when it cannot be resolved. With an explicit selector, the identifier is resolved against the registry, first as given and then normalized; an unregistered identifier also raises. On success it clears <code>container</code> and <code>dataset_path</code> and writes the canonical <code>container_id</code> and <code>container_path</code>.</p>
+<h2 id="container_attach-attach-an-imported-container"><code>container_attach</code> — attach an imported container</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>container_attach</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageAttachCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/container/attach.py"><code>storage/plugin/command/container/attach.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Whatever <code>ContainerAttachStateTransitionHandler.execute()</code> returns</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>Container attach</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> The path flags here are <code>--container-path</code> and <code>--container</code> — this is the one storage command that does not accept <code>--container-id</code>. <code>accepts()</code> matches <code>["storage", "--attach"]</code>, or <code>--attach</code> together with exactly one path flag and its non-flag value, in either order, with no other tokens.</p>
+<p><strong>Validation.</strong> <code>check()</code> re-parses the tokens, requires <code>--attach</code>, and rejects a repeated path flag. When no path was given it falls back to the current working directory. The resolved path must be an existing directory, otherwise <code>check()</code> returns <code>False</code>. It then sets <code>container_path</code> and clears the three attachment-plan parameters (<code>ATTACH_PLAN_PARAMETER</code>, <code>ATTACH_COMPLETED_PARAMETER</code>, <code>ATTACH_ERROR_PARAMETER</code>) so a previous attempt cannot be mistaken for this one's result.</p>
+<h2 id="container_tree-container-tree-view"><code>container_tree</code> — container tree view</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>container_tree</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageContainerTreeCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/container/tree.py"><code>storage/plugin/command/container/tree.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>TreeCommandResponse</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> Exactly three tokens: <code>storage</code>, a container flag, a non-empty selector.</p>
+<p><strong>Validation.</strong> <code>check()</code> resolves the identifier against the registry (raw, then normalized) and raises <code>CliCommandArgumentException</code> when it is not registered.</p>
+<p><strong>Execution.</strong> Builds a tree whose root is the container title (falling back to its ID), with an optional <code>Datasets</code> section listing the registered datasets, followed by the nodes produced by <code>ContainerRoCrateTreeAdapter</code> from the RO-Crate manifest.</p>
+<h2 id="container_element_tree-element-tree-view"><code>container_element_tree</code> — element tree view</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>container_element_tree</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageContainerElementTreeCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/container/element_tree.py"><code>storage/plugin/command/container/element_tree.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>TreeCommandResponse</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> Exactly five tokens: <code>storage</code>, a container flag, a selector, <code>--element</code>, and an element identifier. The identifier is validated by <code>_is_element_id()</code>, which rejects empty values <strong>and values starting with <code>--</code></strong>. Without that guard <code>storage --container &lt;id&gt; --element --explore</code> would have the same five-token shape and would match both this command and <code>explore</code>, breaking the unique-match rule.</p>
+<p><strong>Execution.</strong> Locates the <code>obdc:DataEntity</code> element in the container's dataset graphs and renders its own RDF properties as a tree, in the same visual style as the container tree. An element that is not registered in the container raises <code>CliCommandArgumentException</code>.</p>
+<h2 id="element-list-elements"><code>element</code> — list elements</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>element</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageElementCommand</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/element.py"><code>storage/plugin/command/element.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>CommandResponse</code> with <code>container_id</code>, <code>container_path</code>, <code>elements</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> <code>accepts()</code> is a <code>@classmethod</code> driven by the class attribute <code>ACTIONS = ("--element",)</code>, which is what lets <code>explore</code> reuse it. It requires <code>args[:2] == ["storage", "--container"]</code> — only <code>--container</code> here, never <code>--container-id</code> — followed by the action tokens and an optional <code>--entity &lt;value&gt;</code> pair.</p>
+<p><strong>Validation.</strong> <code>check()</code> binds the selector to <code>container</code>, records the optional entity filter, deletes any inherited <code>entity</code> parameter, and runs <code>ContainerIdStrategy</code>. An unresolved selector raises <code>CliCommandArgumentException</code>.</p>
+<p><strong>Execution.</strong> Lists the <code>obdc:DataEntity</code> instances found in the container, filters them by the snake-cased local name of the <code>--entity</code> value when one was given, and returns the compacted rows.</p>
+<h2 id="explore-explore-elements-interactively"><code>explore</code> — explore elements interactively</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>explore</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageExploreCommand</code> (extends <code>StorageElementCommand</code>)</td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/explore.py"><code>storage/plugin/command/explore.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>InteractiveCommandResponse</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> Inherited from <code>StorageElementCommand</code>, specialized only by <code>ACTIONS = ("--element", "--explore")</code>. Routing behavior follows from the class attribute, not from a rewritten predicate.</p>
+<p><strong>Execution.</strong> Reuses the parent's element listing and entity filter, then hands the rows to <code>StorageElementExplorerAdapter.open_lazy()</code> with a <code>StorageElementMarkdownAdapter</code>, opening the Textual Markdown viewer. Both adapters are constructor-injectable, which is how the viewer is replaced under test.</p>
+<p>Because the response is an <code>InteractiveCommandResponse</code>, the CLI shell does <strong>not</strong> render it: the command owns its terminal interaction (see <a href="../#response-types">the response types</a>).</p>
+<h2 id="element_explore_one-explore-a-single-element"><code>element_explore_one</code> — explore a single element</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METADATA.id</code></td>
+<td><code>element_explore_one</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>StorageElementExploreOneCommand</code> (extends <code>StorageElementCommand</code>)</td>
+</tr>
+<tr>
+<td>Module</td>
+<td><a href="https://github.com/EliasMPJunior/ontobdc-wip/blob/master/src/ontobdc/storage/plugin/command/explore.py"><code>storage/plugin/command/explore.py</code></a></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>InteractiveCommandResponse</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Routing.</strong> Overrides <code>accepts()</code> with an explicit six-token shape: <code>storage</code>, a container flag (both accepted here), a selector, <code>--element</code>, an element identifier that is non-empty and does not start with <code>--</code>, and <code>--explore</code>.</p>
+<p><strong>Execution.</strong> Resolves the container, lists the elements, and matches the row whose <code>id</code> equals the requested identifier — an unmatched identifier raises <code>CliCommandArgumentException</code>. The matched row is rendered by <code>StorageElementMarkdownAdapter.build_standalone()</code> and opened in the same brand-styled viewer as <code>explore</code>, scoped to one document.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+<div class="bd-section bd-footer" id="empresa" style="margin-top: 4rem;">
+<div class="bd-footer__inner">
+<div class="bd-footer__top" style="border-bottom: none; padding-bottom: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+<div class="bd-footer__brand" style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+<div class="ob-logo" style="font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; text-decoration: none; gap: 0.5rem;">
+  <img src="../../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" style="height: 50px; width: auto;">
+  <span class="ob-logo-text">Onto<span style="color: #00bcd4;">BDC</span></span>
+</div>
+<div class="bd-footer__social" aria-label="Social links" style="display: flex; gap: 0.5rem;">
+<a class="bd-footer__icon" href="https://github.com/OntoBDC" target="_blank" rel="noopener" aria-label="GitHub">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.36 22.93c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.2-3.09-.12-.3-.52-1.47.12-3.07 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.64 1.6.24 2.77.12 3.07.75.8 1.2 1.83 1.2 3.09 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+</a>
+</div>
+</div>
+<style>
+  .bd-footer {
+    background: #11151a;
+    color: #fff;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 2rem max(1.2rem, calc((100vw - 1120px) / 2));
+  }
+  .bd-footer__inner { max-width: 1120px; margin: 0 auto; }
+  .bd-footer__icon { color: #fff; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; }
+  .bd-footer__icon svg { width: 1.25rem; height: 1.25rem; }
+  .bd-footer__meta { color: #aaa; }
+  .bd-footer__link { color: #ccc; text-decoration: none; }
+  .bd-footer__sep { margin: 0 0.4rem; opacity: 0.5; }
+  @media (max-width: 768px) {
+    .bd-footer-mobile-wrap {
+      flex-direction: column;
+      align-items: flex-start !important;
+      text-align: left !important;
+      gap: 1rem !important;
+      width: 100%;
+    }
+    .bd-footer-mobile-wrap > div {
+      align-items: flex-start !important;
+      text-align: left !important;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+<div class="bd-footer__meta bd-footer-mobile-wrap" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; text-align: right; word-break: break-word;">
+<div>
+  <span class="bd-footer__copyright" data-i18n="footer.copyright">© OntoBDC Foundation · 2026</span>
+</div>
+<div style="font-size: 0.8rem; color: #888; display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end;">
+  <span data-i18n="footer.maintained_prefix">OntoBDC is proudly created and maintained by</span>
+  <a href="https://brasidata.com" target="_blank" rel="noopener" style="color: #ccc; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s;">
+    <img src="../../../../assets/images/brasidata-logo.png" alt="Brasidata Logo" style="height: 1.2em; width: auto; margin-right: 0; padding-right: 0;">
+    <strong style="color: #ccc; margin-left: 0; padding-left: 0;">BrasiDATA</strong>
+  </a>
+  <span>🇧🇷</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.top"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

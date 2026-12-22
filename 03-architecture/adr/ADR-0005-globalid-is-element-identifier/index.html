@@ -1,0 +1,2676 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ontology-Based Datasets & Containers">
+      
+      
+        <meta name="author" content="Elias M. P. Junior">
+      
+      
+        <link rel="canonical" href="https://docs.ontobdc.org/03-architecture/adr/ADR-0005-globalid-is-element-identifier/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../../05-reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ADR-0005 — GlobalId is the Element identifier - OntoBDC - Ontology-Based Datasets & Containers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0005-globalid-is-the-element-identifier" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+
+
+  
+  
+  
+  
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="OntoBDC - Ontology-Based Datasets &amp; Containers" class="md-header__button md-logo" aria-label="OntoBDC - Ontology-Based Datasets & Containers" data-md-component="logo">
+      <style>
+.ob-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  gap: 0.5rem;
+}
+html[data-md-color-scheme="slate"] .ob-logo,
+body[data-md-color-scheme="slate"] .ob-logo {
+  color: var(--md-default-fg-color);
+}
+.ob-logo .work {
+  color: #00bcd4;
+}
+.md-nav__title .ob-logo .work {
+  color: #ffffff !important;
+}
+.md-header__button.md-logo {
+  padding: 0.2rem !important;
+}
+.ob-logo-img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+}
+.ob-logo-text {
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+<div class="ob-logo">
+  <img src="../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" class="ob-logo-img">
+  <span class="ob-logo-text">Onto<span class="work">BDC</span></span>
+</div>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OntoBDC - Ontology-Based Datasets & Containers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0005 — GlobalId is the Element identifier
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .bd-header-links {
+        display: none;
+        margin-left: auto;
+        margin-right: 1.5rem;
+        gap: 1.5rem;
+        align-items: center;
+        height: 100%;
+      }
+      .bd-header-actions {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        height: 100%;
+      }
+      .bd-header-actions .md-header__option {
+        display: inline-flex !important;
+        align-items: center;
+      }
+      .bd-header-cta--primary {
+        display: none;
+      }
+      .bd-header-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #00bcd4;
+        color: #fff;
+        text-decoration: none;
+        margin-right: 0.5rem;
+        transition: filter 0.2s, transform 0.2s;
+        flex-shrink: 0;
+      }
+      .bd-header-icon-btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+      }
+      .bd-header-icon-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      @media screen and (min-width: 76.25em) {
+        .bd-header-links {
+          display: flex;
+        }
+        .bd-header-cta--primary {
+          display: inline-block;
+        }
+        .bd-header-icon-btn {
+          display: inline-flex;
+        }
+        .bd-header-actions {
+          display: flex !important;
+        }
+      }
+      .bd-header-links a {
+        color: var(--md-default-fg-color);
+        font-weight: 500;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .bd-header-links a:hover {
+        color: #00bcd4;
+      }
+    </style>
+
+    <div class="bd-header-links">
+      <a href="../../.." data-i18n="header.nav_documentation">Documentation</a>
+    </div>
+
+    <div class="bd-header-actions" aria-label="Header actions">
+      
+        
+          <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+          <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+        
+      
+
+      
+
+    </div>
+
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OntoBDC - Ontology-Based Datasets &amp; Containers" class="md-nav__button md-logo" aria-label="OntoBDC - Ontology-Based Datasets & Containers" data-md-component="logo">
+      <style>
+.ob-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  gap: 0.5rem;
+}
+html[data-md-color-scheme="slate"] .ob-logo,
+body[data-md-color-scheme="slate"] .ob-logo {
+  color: var(--md-default-fg-color);
+}
+.ob-logo .work {
+  color: #00bcd4;
+}
+.md-nav__title .ob-logo .work {
+  color: #ffffff !important;
+}
+.md-header__button.md-logo {
+  padding: 0.2rem !important;
+}
+.ob-logo-img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+}
+.ob-logo-text {
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+<div class="ob-logo">
+  <img src="../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" class="ob-logo-img">
+  <span class="ob-logo-text">Onto<span class="work">BDC</span></span>
+</div>
+    </a>
+    OntoBDC - Ontology-Based Datasets & Containers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology-Based Datasets & Containers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-getting-started/what-is-ontobdc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is OntoBDC?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-getting-started/first-container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-getting-started/cli-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/element/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Element
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/facade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/presentation-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-concepts/state-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005 — GlobalId is the Element identifier
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0005 — GlobalId is the Element identifier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rdf-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RDF representation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolution-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolution-is-exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution is exact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#facade-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facade independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rejected-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected alternatives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rejected alternatives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#treat-globalid-as-ifc-specific" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Treat GlobalId as IFC-specific
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintain-element-id-and-globalid-as-separate-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintain Element ID and GlobalId as separate identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#require-entity-type-as-part-of-the-identity-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Require Entity type as part of the identity key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolve-across-every-registered-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve across every registered Container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-the-rdf-subject-iri-as-the-element-identifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use the RDF subject IRI as the Element identifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fall-back-to-the-rdf-subject-local-name-or-descriptive-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fall back to the RDF subject local name or descriptive fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/element/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Element identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capabilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/02-capability/etl-state-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETL state files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/02-capability/is-satisfied/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capability-reported readiness (is_satisfied)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_4" id="__nav_2_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machines
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    State Machines
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/04-state-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/04-state-machines/01-context/file-meaning-suggestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Meaning Suggestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_5" id="__nav_2_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/argument-matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matching arguments without position
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI main()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/dev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dev
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/01-command/01-core/graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_6" id="__nav_2_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Layout
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/05-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-reference/05-layout/terminal-surface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Surface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rdf-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RDF representation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolution-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolution-is-exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution is exact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#facade-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Facade independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Consequences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Positive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rejected-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected alternatives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rejected alternatives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#treat-globalid-as-ifc-specific" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Treat GlobalId as IFC-specific
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintain-element-id-and-globalid-as-separate-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintain Element ID and GlobalId as separate identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#require-entity-type-as-part-of-the-identity-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Require Entity type as part of the identity key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolve-across-every-registered-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve across every registered Container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-the-rdf-subject-iri-as-the-element-identifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use the RDF subject IRI as the Element identifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fall-back-to-the-rdf-subject-local-name-or-descriptive-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fall back to the RDF subject local name or descriptive fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0005-globalid-is-the-element-identifier">ADR-0005 — GlobalId is the Element identifier</h1>
+<p><strong>Status:</strong> Accepted<br />
+<strong>Decision scope:</strong> Element identity, CLI selection, parameter resolution, dataset serialization</p>
+<h2 id="context">Context</h2>
+<p>OntoBDC needs one stable way to identify a concrete <code>obdc:DataEntity</code> across
+storage, context resolution, presentation generation, and command surfaces.</p>
+<p>Earlier documentation mixed several expressions around the same object:
+<code>element-id</code>, <code>GlobalId</code>, the RDF <code>dcterms:identifier</code> property, URI local names,
+and the <code>--element</code> / <code>--global-id</code> selectors. That wording left open the
+possibility that an Element could have multiple competing identifier schemes or
+that <code>element-id</code> and <code>GlobalId</code> represented different values.</p>
+<p>They do not. <code>GlobalId</code> is the semantic identifier value. In the RDF dataset
+metadata, that same value is persisted as the Element's <code>dcterms:identifier</code>.
+The RDF property is therefore a serialization of GlobalId, not a second identity
+scheme.</p>
+<p>Keeping multiple identity notions would make cross-layer resolution ambiguous.
+A value selected in storage could require translation before context resolution,
+and RDF subject construction details such as URI local names could accidentally
+become part of the domain identity contract.</p>
+<h2 id="decision">Decision</h2>
+<p>Every OntoBDC Element MUST have one canonical Element identifier: <strong>GlobalId</strong>.</p>
+<p>The terms <strong>Element ID</strong>, <code>element-id</code>, and <code>element_id</code> refer to that same
+GlobalId. They MUST NOT be modeled or implemented as an independent identifier
+scheme.</p>
+<p><code>--element &lt;value&gt;</code> and <code>--global-id &lt;value&gt;</code> MAY both exist because they belong
+to different command or parameter surfaces, but when they select one Element the
+value has the same semantics: it is the Element's GlobalId.</p>
+<h3 id="rdf-representation">RDF representation</h3>
+<p>The Element's GlobalId MUST be persisted in RDF dataset metadata as the value of
+<code>dcterms:identifier</code> on the <code>obdc:DataEntity</code> individual.</p>
+<p>Accordingly:</p>
+<div class="highlight"><pre><span></span><code>GlobalId = Element ID = value of dcterms:identifier on the Element
+</code></pre></div>
+<p>The RDF subject IRI serves a different role: it identifies the graph node that
+represents the Element. It is not the OntoBDC Element identifier.</p>
+<p>Implementations MAY use the subject IRI internally after an Element has been
+resolved, but they MUST NOT treat the URI local name as a second canonical
+Element ID.</p>
+<p>Likewise, titles, labels, Entity identifiers, paths, and other descriptive or
+structural values MUST NOT substitute for GlobalId when the operation requires
+an Element identifier.</p>
+<h3 id="resolution-scope">Resolution scope</h3>
+<p>The applicable runtime scope for Element resolution is the <strong>selected
+Container</strong>.</p>
+<p>The canonical resolution contract is therefore:</p>
+<div class="highlight"><pre><span></span><code>(Container, GlobalId) -&gt; exactly one Element
+</code></pre></div>
+<p>Entity type is classification information and MAY be used as an additional
+filter, but it is not part of the Element identity key and is not required to
+resolve the Element.</p>
+<p>A resolver operating in a Container MUST inspect the Entity datasets registered
+by that Container and match the <code>obdc:DataEntity</code> whose persisted
+<code>dcterms:identifier</code> equals the requested GlobalId.</p>
+<p>It MUST NOT broaden resolution to every Container registered on the machine.
+Doing so would make identity resolution depend on unrelated local registry
+state.</p>
+<h3 id="resolution-is-exact">Resolution is exact</h3>
+<p>A GlobalId resolver MUST resolve exactly one Element in the selected Container.</p>
+<ul>
+<li>zero matches MUST fail explicitly;</li>
+<li>multiple matches MUST fail explicitly;</li>
+<li>nearest-match, title-based, URI-local-name, or other silent identity fallbacks
+  are not valid canonical resolution behavior.</li>
+</ul>
+<h3 id="facade-independence">Facade independence</h3>
+<p>Element identity and Element resolution MUST NOT depend on a Facade.</p>
+<p>A Facade may enrich an already resolved Element with presentation information,
+but the presence, absence, or contents of a Facade do not determine whether an
+Element exists or what its GlobalId is.</p>
+<h3 id="serialization">Serialization</h3>
+<p>New Element-producing workflows MUST preserve GlobalId explicitly in every data
+representation needed by downstream resolvers.</p>
+<p>The same semantic value may appear as <code>GlobalId</code>, <code>global_id</code>, <code>element_id</code>, or
+as an RDF <code>dcterms:identifier</code> literal according to the representation surface.
+Those names and properties carry the same Element identifier; they do not create
+additional identities.</p>
+<h2 id="consequences">Consequences</h2>
+<h3 id="positive">Positive</h3>
+<ul>
+<li>Storage, context, presentation, and future APIs share one Element identity.</li>
+<li><code>--element</code> and <code>--global-id</code> no longer imply competing identifier systems.</li>
+<li><code>(Container, GlobalId)</code> provides an explicit deterministic resolution scope.</li>
+<li>Entity type does not become an accidental component of the identity key.</li>
+<li>RDF subject construction can change without changing Element identity.</li>
+<li>Element discovery does not depend on presentation Facades.</li>
+<li>IFC-derived and non-IFC Elements use the same OntoBDC identity contract.</li>
+</ul>
+<h3 id="negative">Negative</h3>
+<ul>
+<li>Dataset metadata that omits an Element's GlobalId cannot be repaired
+  implicitly during lookup and must be corrected.</li>
+<li>Code and documentation using <code>element_id</code> must be understood as naming the
+  GlobalId, not as a separate field.</li>
+<li>Duplicate GlobalIds inside one Container become hard errors.</li>
+</ul>
+<h2 id="rejected-alternatives">Rejected alternatives</h2>
+<h3 id="treat-globalid-as-ifc-specific">Treat GlobalId as IFC-specific</h3>
+<p>Rejected because OntoBDC already creates GlobalIds for non-IFC Entity instances
+and needs a uniform identifier across Entity types.</p>
+<h3 id="maintain-element-id-and-globalid-as-separate-identifiers">Maintain Element ID and GlobalId as separate identifiers</h3>
+<p>Rejected because there is no semantic distinction to preserve. Two canonical
+identifiers for the same Element would introduce unnecessary translation and
+ambiguity between command surfaces.</p>
+<h3 id="require-entity-type-as-part-of-the-identity-key">Require Entity type as part of the identity key</h3>
+<p>Rejected because <code>(Container, Entity, GlobalId)</code> would make Entity classification
+part of Element identity. GlobalId identifies the Element within the Container;
+Entity describes what that Element is.</p>
+<h3 id="resolve-across-every-registered-container">Resolve across every registered Container</h3>
+<p>Rejected because the result would depend on unrelated Containers registered in
+the local OntoBDC installation rather than on the selected information boundary.</p>
+<h3 id="use-the-rdf-subject-iri-as-the-element-identifier">Use the RDF subject IRI as the Element identifier</h3>
+<p>Rejected because RDF graph identity and OntoBDC domain identity serve different
+roles. Binding Element identity to a serialization IRI would make URI design and
+migration part of the domain identity contract.</p>
+<h3 id="fall-back-to-the-rdf-subject-local-name-or-descriptive-fields">Fall back to the RDF subject local name or descriptive fields</h3>
+<p>Rejected because fallback resolution makes missing identity look valid and can
+select a different object than the requested GlobalId.</p>
+<h2 id="compliance">Compliance</h2>
+<p>An implementation complies with this ADR when:</p>
+<ol>
+<li>every newly produced Element has an explicit GlobalId;</li>
+<li>RDF dataset metadata persists that GlobalId as <code>dcterms:identifier</code> on the Element;</li>
+<li><code>element-id</code> / <code>element_id</code> denotes that GlobalId and no second identity;</li>
+<li><code>--element &lt;id&gt;</code> and <code>--global-id &lt;id&gt;</code> use the same identifier semantics when selecting one Element;</li>
+<li>runtime Element resolution is scoped to the selected Container;</li>
+<li>Entity type may constrain a query but is not required as part of the identity key;</li>
+<li>exact resolution produces one match or an explicit failure;</li>
+<li>RDF subject IRIs and local names are not promoted to canonical Element IDs;</li>
+<li>Facades are not required to establish Element identity or existence;</li>
+<li>serializers and adapters preserve the GlobalId across representation boundaries.</li>
+</ol>
+<h2 id="related-documentation">Related documentation</h2>
+<ul>
+<li><a href="../../../02-concepts/element/">Element</a></li>
+<li><a href="../../../05-reference/01-command/01-core/element/">Element identification and selection</a></li>
+<li><a href="../../../05-reference/01-command/01-core/storage/">Storage commands</a></li>
+<li><a href="../../../05-reference/01-command/01-core/context/">Context commands</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+<div class="bd-section bd-footer" id="empresa" style="margin-top: 4rem;">
+<div class="bd-footer__inner">
+<div class="bd-footer__top" style="border-bottom: none; padding-bottom: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+<div class="bd-footer__brand" style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+<div class="ob-logo" style="font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; text-decoration: none; gap: 0.5rem;">
+  <img src="../../../assets/images/ontobdc-logo.svg" alt="OntoBDC Logo" style="height: 50px; width: auto;">
+  <span class="ob-logo-text">Onto<span style="color: #00bcd4;">BDC</span></span>
+</div>
+<div class="bd-footer__social" aria-label="Social links" style="display: flex; gap: 0.5rem;">
+<a class="bd-footer__icon" href="https://github.com/OntoBDC" target="_blank" rel="noopener" aria-label="GitHub">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.36 22.93c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.2-3.09-.12-.3-.52-1.47.12-3.07 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.64 1.6.24 2.77.12 3.07.75.8 1.2 1.83 1.2 3.09 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+</a>
+</div>
+</div>
+<style>
+  .bd-footer {
+    background: #11151a;
+    color: #fff;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 2rem max(1.2rem, calc((100vw - 1120px) / 2));
+  }
+  .bd-footer__inner { max-width: 1120px; margin: 0 auto; }
+  .bd-footer__icon { color: #fff; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; }
+  .bd-footer__icon svg { width: 1.25rem; height: 1.25rem; }
+  .bd-footer__meta { color: #aaa; }
+  .bd-footer__link { color: #ccc; text-decoration: none; }
+  .bd-footer__sep { margin: 0 0.4rem; opacity: 0.5; }
+  @media (max-width: 768px) {
+    .bd-footer-mobile-wrap {
+      flex-direction: column;
+      align-items: flex-start !important;
+      text-align: left !important;
+      gap: 1rem !important;
+      width: 100%;
+    }
+    .bd-footer-mobile-wrap > div {
+      align-items: flex-start !important;
+      text-align: left !important;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+<div class="bd-footer__meta bd-footer-mobile-wrap" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; text-align: right; word-break: break-word;">
+<div>
+  <span class="bd-footer__copyright" data-i18n="footer.copyright">© OntoBDC Foundation · 2026</span>
+</div>
+<div style="font-size: 0.8rem; color: #888; display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end;">
+  <span data-i18n="footer.maintained_prefix">OntoBDC is proudly created and maintained by</span>
+  <a href="https://brasidata.com" target="_blank" rel="noopener" style="color: #ccc; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s;">
+    <img src="../../../assets/images/brasidata-logo.png" alt="Brasidata Logo" style="height: 1.2em; width: auto; margin-right: 0; padding-right: 0;">
+    <strong style="color: #ccc; margin-left: 0; padding-left: 0;">BrasiDATA</strong>
+  </a>
+  <span>🇧🇷</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
