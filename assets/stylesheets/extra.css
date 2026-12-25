@@ -1,26 +1,25 @@
+:root {
+  --ob-cyan: #07bcd4;
+  --ob-cyan-dark: #0097a7;
+  --ob-radius: 12px;
+}
+
 html, body {
   overflow-x: hidden;
   width: 100%;
 }
 
-.md-sidebar--secondary {
-  display: none !important;
-}
-
-@media (min-width: 60em) {
-  .md-sidebar--primary {
-    display: none !important;
-  }
+/* Wider page so the navigation, the text and the page index fit side by side. */
+.md-grid {
+  max-width: 82rem;
 }
 
 .md-main__inner {
-  grid-template-columns: 1fr !important;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0;
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-  overflow-x: hidden;
+  margin-top: 1.5rem;
+}
+
+.md-content__inner {
+  margin-bottom: 3rem;
 }
 
 /* Preserve the original OntoBDC header treatment in both themes instead of
@@ -29,32 +28,430 @@ html[data-md-color-scheme="default"] .md-header,
 body[data-md-color-scheme="default"] .md-header {
   background-color: #ffffff !important;
   color: var(--md-default-fg-color) !important;
-  border-top: 8px solid #07bcd4 !important;
+  border-top: 8px solid var(--ob-cyan) !important;
 }
 
 html[data-md-color-scheme="slate"] .md-header,
 body[data-md-color-scheme="slate"] .md-header {
   background-color: #242628 !important;
   color: var(--md-default-fg-color) !important;
-  border-top: 6px solid #07bcd4 !important;
+  border-top: 6px solid var(--ob-cyan) !important;
 }
 
 .md-header__title {
   display: none;
 }
 
-.md-content__inner,
-.md-main,
-.md-content {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
+.md-header__inner {
+  min-width: 0;
+}
+
+.md-header .md-logo,
+.md-header .md-header__button,
+.bd-header-actions {
+  flex-shrink: 0;
+}
+
+/* Top-level section and ecosystem links. Hidden below the desktop
+   breakpoint, where the drawer already lists the full navigation. */
+.bd-header-links {
+  display: none;
+  align-items: center;
+  gap: 0.85rem;
+  height: 100%;
+  margin-left: auto;
+  margin-right: 0.75rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bd-header-nav,
+.bd-header-ecosystem {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.bd-header-links a {
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.bd-header-links a:hover,
+.bd-header-links a:focus-visible {
+  color: var(--ob-cyan-dark);
+}
+
+.bd-header-links a.is-active {
+  color: var(--ob-cyan-dark);
+  font-weight: 600;
+}
+
+.bd-header-ecosystem a {
+  color: var(--md-default-fg-color--light);
+  font-weight: 500;
+}
+
+.bd-header-links__sep {
+  display: block;
+  width: 1px;
+  height: 1rem;
+  background-color: var(--md-default-fg-color--lightest);
+  flex-shrink: 0;
+}
+
+.bd-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  margin-left: auto;
+}
+
+.bd-header-actions .md-header__option {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+html[data-md-color-scheme="slate"] .bd-header-links a:hover,
+html[data-md-color-scheme="slate"] .bd-header-links a:focus-visible,
+html[data-md-color-scheme="slate"] .bd-header-links a.is-active,
+body[data-md-color-scheme="slate"] .bd-header-links a:hover,
+body[data-md-color-scheme="slate"] .bd-header-links a:focus-visible,
+body[data-md-color-scheme="slate"] .bd-header-links a.is-active {
+  color: var(--ob-cyan);
+}
+
+html[data-md-color-scheme="slate"] .bd-header-ecosystem a,
+body[data-md-color-scheme="slate"] .bd-header-ecosystem a {
+  color: var(--md-default-fg-color--light);
+}
+
+@media screen and (min-width: 76.25em) {
+  .bd-header-links {
+    display: flex;
+  }
+
+  .bd-header-actions {
+    margin-left: 0;
+  }
+}
+
+@media screen and (min-width: 76.25em) and (max-width: 89.99em) {
+  .bd-header-links,
+  .bd-header-nav,
+  .bd-header-ecosystem {
+    gap: 0.65rem;
+  }
+
+  .bd-header-links a {
+    font-size: 0.74rem;
+  }
+}
+
+/* Material styles the closed search box for a colored header; on the white
+   header of the light theme it needs dark text and icon. */
+@media screen and (min-width: 60em) {
+  [data-md-color-scheme="default"] [data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__form {
+    background-color: var(--md-default-fg-color--lightest);
+  }
+
+  [data-md-color-scheme="default"] [data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__form:hover {
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+
+  [data-md-color-scheme="default"] [data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__input::placeholder,
+  [data-md-color-scheme="default"] [data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__input + .md-search__icon {
+    color: var(--md-default-fg-color--light);
+  }
+}
+
+/* Official mark: transparent PNG, square, readable on both themes. */
+.md-header .ob-logo-img,
+.ob-footer .ob-footer__logo,
+.ob-hero .ob-hero-logo {
+  background: transparent;
+}
+
+/* Site footer: full-bleed dark slate, two columns on desktop, stacked on mobile. */
+.ob-footer {
+  background: #0f1720;
+  color: #f4f7fa;
+  margin-top: 4rem;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 3.25rem max(1.25rem, calc((100vw - 68rem) / 2)) 3rem;
+}
+
+.ob-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.ob-footer__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 0.85rem;
+}
+
+.ob-footer__logo {
+  width: 2.15rem;
+  height: 2.15rem;
+  object-fit: contain;
+  display: block;
+}
+
+.ob-footer__wordmark {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.ob-footer__wordmark span {
+  color: #00bcd4;
+}
+
+.ob-footer__byline,
+.ob-footer__place,
+.ob-footer__copy {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ob-footer__byline {
+  color: #c5ced6;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+
+.ob-footer__place {
+  color: #9aa6b2;
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.ob-footer__copy {
+  color: #7d8b99;
+  font-size: 0.74rem;
+  margin-top: 1.15rem;
+}
+
+.ob-footer__label {
+  margin: 0 0 0.85rem;
+  color: var(--ob-cyan);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ob-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.15rem;
+  max-width: 28rem;
+}
+
+.ob-footer__links a {
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ob-footer__links a:hover,
+.ob-footer__links a:focus-visible {
+  color: var(--ob-cyan);
+}
+
+@media screen and (max-width: 44.984375em) {
+  .ob-footer {
+    padding: 2.4rem 1.15rem 2.2rem;
+  }
+
+  .ob-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ob-footer__links {
+    max-width: none;
+  }
+}
+
+.md-nav__title .ob-logo-img {
+  height: 1.6rem !important;
+  width: 1.6rem !important;
+}
+
+/* Navigation: the left section menu stays visible on desktop. */
+.md-nav__title {
+  font-weight: 600;
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ob-cyan-dark);
+}
+
+.md-nav__link--active {
+  color: var(--ob-cyan-dark);
+  font-weight: 600;
+}
+
+html[data-md-color-scheme="slate"] .md-nav__link--active,
+html[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+  color: var(--ob-cyan);
+}
+
+/* Reading: lighter headings, a readable measure, links that look like links. */
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  margin-bottom: 1.2rem;
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+.md-typeset a {
+  color: var(--ob-cyan-dark);
+}
+
+.md-typeset a:hover {
+  text-decoration: underline;
+}
+
+html[data-md-color-scheme="slate"] .md-typeset a {
+  color: var(--ob-cyan);
+}
+
+.md-typeset code {
+  border-radius: 6px;
+}
+
+.md-typeset pre > code {
+  border-radius: var(--ob-radius);
+}
+
+.md-typeset table:not([class]) {
+  border-radius: var(--ob-radius);
+  box-shadow: none;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--ob-radius);
 }
 
 .md-typeset .md-button {
   border-radius: 999px;
 }
 
+.md-typeset .md-button--primary {
+  background-color: var(--ob-cyan);
+  border-color: var(--ob-cyan);
+  color: #00252b;
+  font-weight: 600;
+}
+
 .md-typeset .bd-accent {
-  color: #00bcd4;
+  color: var(--ob-cyan);
   font-weight: 800;
+}
+
+/* Home */
+.ob-hero {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.ob-hero .ob-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.ob-hero .ob-hero-logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ob-hero h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+}
+
+.ob-hero .ob-tagline {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ob-cyan-dark);
+  margin: 0 0 1rem;
+}
+
+html[data-md-color-scheme="slate"] .ob-hero .ob-tagline {
+  color: var(--ob-cyan);
+}
+
+.ob-hero p {
+  max-width: 44rem;
+  font-size: 0.95rem;
+}
+
+.ob-hero .md-button {
+  margin: 0.8rem 0.6rem 0 0;
+}
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  border-radius: var(--ob-radius);
+  border-top: 3px solid var(--ob-cyan);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  transform: translateY(-2px);
+  border-color: var(--ob-cyan);
+  border-top-color: var(--ob-cyan);
 }

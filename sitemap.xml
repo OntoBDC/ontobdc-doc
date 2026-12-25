@@ -2,198 +2,222 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.ontobdc.org/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/01-getting-started/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/01-getting-started/cli-basics/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/01-getting-started/ddock/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/01-getting-started/first-container/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/01-getting-started/installation/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/01-getting-started/quickstart/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/01-getting-started/what-is-ontobdc/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/assistant/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/02-concepts/capability/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/container/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/02-concepts/dataset/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/element/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/facade/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/02-concepts/glossary/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/presentation-events/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/02-concepts/state-machines/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/03-architecture/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/03-architecture/adr/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/03-architecture/adr/ADR-0005-globalid-is-element-identifier/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/04-guides/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/04-guides/annotation-geometry/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/04-guides/creating-state-machines/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/04-guides/python/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/catalog/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/argument-matching/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/cli/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/container/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/context/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/dev/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/element/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/graph/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/main/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/storage/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/01-core/view/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/cli/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/component/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/page/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/shared/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/surface/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/02-view/page/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/03-graph/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/01-command/04-a3/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/02-capability/etl-state-files/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/02-capability/is-satisfied/</loc>
-         <lastmod>2026-12-22</lastmod>
-    </url>
-    <url>
-         <loc>https://docs.ontobdc.org/05-reference/03-icdd/dwg-dxf-linkset/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/04-state-machines/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/04-state-machines/01-context/file-meaning-suggestion/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/04-state-machines/02-view/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/05-layout/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://docs.ontobdc.org/05-reference/05-layout/terminal-surface/</loc>
-         <lastmod>2026-12-22</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
 </urlset>
