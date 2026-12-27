@@ -2118,17 +2118,6 @@ body[data-md-color-scheme="slate"] .ob-logo {
 </li>
       
         <li class="md-nav__item">
-  <a href="#doc-create" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        doc --create
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#ontology-create-commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2137,6 +2126,34 @@ body[data-md-color-scheme="slate"] .ob-logo {
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ontology --create commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2144,17 +2161,6 @@ body[data-md-color-scheme="slate"] .ob-logo {
     <span class="md-ellipsis">
       
         code --deploy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#code-file-uml-sequence" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        code --file … --uml sequence
       
     </span>
   </a>
@@ -2303,17 +2309,6 @@ body[data-md-color-scheme="slate"] .ob-logo {
 </li>
       
         <li class="md-nav__item">
-  <a href="#doc-create" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        doc --create
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#ontology-create-commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2322,6 +2317,34 @@ body[data-md-color-scheme="slate"] .ob-logo {
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ontology --create commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2329,17 +2352,6 @@ body[data-md-color-scheme="slate"] .ob-logo {
     <span class="md-ellipsis">
       
         code --deploy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#code-file-uml-sequence" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        code --file … --uml sequence
       
     </span>
   </a>
@@ -2365,7 +2377,7 @@ body[data-md-color-scheme="slate"] .ob-logo {
 
 <p><a href="../../">↑ UP</a></p>
 <h1 id="ontobdc-dev-commands"><code>ontobdc dev</code> commands</h1>
-<p><code>ontobdc dev</code> is the command line of the OntoBDC development workspace: Git operations across its repositories, test runners, documentation and ontology generation, and package deploy. The commands come from the <code>ontobdc-dev</code> package.</p>
+<p><code>ontobdc dev</code> is the command line of the OntoBDC development workspace: Git operations across its repositories, test runners, ontology generation, and package deploy. The commands come from the <code>ontobdc-dev</code> package.</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"ontobdc[dev]"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>--help
@@ -2397,20 +2409,12 @@ body[data-md-color-scheme="slate"] .ob-logo {
 <td>List and run the tests of a dDock workspace</td>
 </tr>
 <tr>
-<td><a href="#doc-create"><code>doc --create</code></a></td>
-<td>Generate reference pages</td>
-</tr>
-<tr>
 <td><a href="#ontology-create-commands"><code>ontology --create commands</code></a></td>
 <td>Write the registered commands into an ontology file</td>
 </tr>
 <tr>
 <td><a href="#code-deploy"><code>code --deploy</code></a></td>
 <td>Deploy a Cockpit package</td>
-</tr>
-<tr>
-<td><a href="#code-file-uml-sequence"><code>code --file … --uml sequence</code></a></td>
-<td>UML sequence diagram (not implemented yet)</td>
 </tr>
 </tbody>
 </table>
@@ -2508,48 +2512,92 @@ ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test<
 </table>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--ddock<span class="w"> </span>./src<span class="w"> </span>--event<span class="w"> </span>--list
 </code></pre></div>
-<h2 id="doc-create"><code>doc --create</code></h2>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>doc<span class="w"> </span>--create<span class="w"> </span><span class="o">[</span>cli-reference<span class="p">|</span>module-reference<span class="p">|</span>fsm-reference<span class="o">]</span><span class="w"> </span><span class="o">[</span>--docs-dir<span class="w"> </span>&lt;path&gt;<span class="o">]</span>
+<h2 id="ontology-create-commands"><code>ontology --create commands</code></h2>
+<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>ontology<span class="w"> </span>--create<span class="w"> </span>commands<span class="w"> </span><span class="o">[</span>--system<span class="w"> </span>&lt;name&gt;<span class="o">]</span><span class="w"> </span>--output<span class="w"> </span>&lt;file.ttl&gt;
 </code></pre></div>
-<p>Generates reference pages from the commands, packages and statecharts of a system, in every language the MkDocs project enables. It <strong>replaces</strong> the generated files.</p>
+<p>The same command is available on the standalone executable, without the <code>dev</code> prefix:</p>
+<div class="highlight"><pre><span></span><code>ontobdc-dev<span class="w"> </span>ontology<span class="w"> </span>--create<span class="w"> </span>commands<span class="w"> </span><span class="o">[</span>--system<span class="w"> </span>&lt;name&gt;<span class="o">]</span><span class="w"> </span>--output<span class="w"> </span>&lt;file.ttl&gt;
+</code></pre></div>
+<p>Writes one <code>code:CliCommand</code> individual for each command the installed system package registers. <code>--system</code> names that package or executable; when omitted, the command uses <code>ontobdc</code>. The file of <code>--output</code> is <strong>deleted and written again</strong>.</p>
+<p>The flags may appear in any order. Each flag takes a value.</p>
 <table>
 <thead>
 <tr>
-<th>Argument</th>
+<th>Flag</th>
 <th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>--create</code> with no value</td>
-<td>Generates all three references</td>
+<td><code>--create commands</code></td>
+<td>Required. <code>commands</code> is the only value accepted</td>
+</tr>
+<tr>
+<td><code>--output &lt;path&gt;</code></td>
+<td>Required. Relative or absolute path of the file to write. The parent directory must already exist. An existing file at that path is overwritten; any file name is accepted, including names without a <code>.ttl</code> extension</td>
 </tr>
 <tr>
 <td><code>--system &lt;name&gt;</code></td>
-<td>System to document; <code>ontobdc</code> when omitted</td>
-</tr>
-<tr>
-<td><code>--docs-dir &lt;path&gt;</code></td>
-<td>Folder that holds one MkDocs project per system (<code>&lt;path&gt;/&lt;system&gt;/mkdocs.yml</code>)</td>
+<td>Optional. Package or executable whose commands are written. Defaults to <code>ontobdc</code> inside the command itself</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>doc<span class="w"> </span>--create<span class="w"> </span>cli-reference
+<h3 id="discovery">Discovery</h3>
+<p>The command calls <code>discover_commands(system)</code> for the installed system package. Proxies that declare <code>PROXIED_COMMAND_LOADER</code> are expanded to the real commands that loader returns.</p>
+<p>It fails with exit code 1 and writes nothing when:</p>
+<ul>
+<li>the system registers no commands (for example, the package is not installed);</li>
+<li>two commands share an identifier;</li>
+<li>two command identifiers collide on the same PascalCase individual name.</li>
+</ul>
+<p>The Turtle is built in memory first. An existing output file is replaced only after that content is ready.</p>
+<h3 id="output">Output</h3>
+<p>The file declares the ontology <code>&lt;http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl&gt;</code> and <code>owl:imports</code> <code>&lt;http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl&gt;</code>.</p>
+<p>Individuals are sorted by command id. The local name is the id in PascalCase: <code>ct_list</code> becomes <code>:CtList</code>.</p>
+<p>Each individual carries four properties:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dcterms:identifier</code></td>
+<td>Command id</td>
+</tr>
+<tr>
+<td><code>dcterms:description</code></td>
+<td>English description (<code>@en</code>)</td>
+</tr>
+<tr>
+<td><code>code:logicalComponent</code></td>
+<td>Owning logical component</td>
+</tr>
+<tr>
+<td><code>code:implementedBy</code></td>
+<td>Fully qualified <code>module.ClassName</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">:</span><span class="nt">CtList</span> <span class="nn">rdf</span><span class="p">:</span><span class="nt">type</span> <span class="nn">code</span><span class="p">:</span><span class="nt">CliCommand</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">identifier</span> <span class="s">"ct_list"</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">description</span> <span class="s">"List every storage container currently registered in the root storage index."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">code</span><span class="p">:</span><span class="nt">logicalComponent</span> <span class="s">"container"</span> <span class="p">;</span>
+    <span class="nn">code</span><span class="p">:</span><span class="nt">implementedBy</span> <span class="s">"ontobdc.container.plugin.command.list.ContainerListCommand"</span> <span class="p">.</span>
 </code></pre></div>
-<h2 id="ontology-create-commands"><code>ontology --create commands</code></h2>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>ontology<span class="w"> </span>--create<span class="w"> </span>commands<span class="w"> </span><span class="o">[</span>--system<span class="w"> </span>&lt;name&gt;<span class="o">]</span><span class="w"> </span>--output<span class="w"> </span>&lt;file.ttl&gt;
-</code></pre></div>
-<p>Writes one individual for each command the system registers (<code>ontobdc</code> when <code>--system</code> is omitted). The file of <code>--output</code> is <strong>deleted and written again</strong>.</p>
+<p>The file records command classes only. Arguments, flags and syntax of each command stay in the CLI help. Base component handler classes (<code>*_base</code>) registered by components are included.</p>
+<div class="admonition warning">
+<p class="admonition-title">Regenerating the shared <code>commands.ttl</code></p>
+<p>Overwriting <code>brasidatacenter</code>'s <code>ontology/tool/ontobdc/core/commands.ttl</code> directly with a <code>--system ontobdc</code> run omits commands that belong to other packages, such as InfoBIM's <code>cmd:ProjectKindList</code> and <code>cmd:ContextEntityDescribe</code> referenced by <code>ontology/tool/ontobdc/usage/interpretation.ttl</code>. Review the diff before replacing the shared ontology file in place.</p>
+</div>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>ontology<span class="w"> </span>--create<span class="w"> </span>commands<span class="w"> </span>--output<span class="w"> </span>commands.ttl
 </code></pre></div>
 <h2 id="code-deploy"><code>code --deploy</code></h2>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>code<span class="w"> </span>--deploy<span class="w"> </span>&lt;major<span class="p">|</span>minor<span class="p">|</span>patch&gt;
 </code></pre></div>
 <p>Deploys a Cockpit package through the package deploy state machine. <code>minus</code> is accepted as an alias of <code>minor</code>. It is a <strong>publishing operation</strong>: it merges <code>daybreak-release</code> into <code>master</code>, creates releases and updates production.</p>
-<h2 id="code-file-uml-sequence"><code>code --file … --uml sequence</code></h2>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>code<span class="w"> </span>--file<span class="w"> </span>&lt;path&gt;<span class="w"> </span>--uml<span class="w"> </span>sequence
-</code></pre></div>
-<p>Reserved for UML sequence diagrams. Today it only answers that the generation is not implemented.</p>
 
 
 
