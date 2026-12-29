@@ -2961,7 +2961,8 @@ command executed in the same Python process.</p>
 </table>
 <h2 id="source-of-truth">Source of truth</h2>
 <ul>
-<li><a href="https://github.com/OntoBDC/ontobdc-core/blob/master/src/ontobdc/cli/__init__.py"><code>cli/__init__.py</code></a> - <code>main()</code> and parameter orchestration;</li>
+<li><a href="https://github.com/OntoBDC/ontobdc-core/blob/master/src/ontobdc/cli/__init__.py"><code>cli/__init__.py</code></a> - <code>main()</code>;</li>
+<li><a href="https://github.com/OntoBDC/ontobdc-core/blob/master/src/ontobdc/cli/adapter/parameter_validation.py"><code>cli/adapter/parameter_validation.py</code></a> - parameter orchestration;</li>
 <li><a href="https://github.com/OntoBDC/ontobdc-core/blob/master/src/ontobdc/cli/adapter/argument.py"><code>cli/adapter/argument.py</code></a> - global option parsing and help narrowing;</li>
 <li><a href="https://github.com/OntoBDC/ontobdc-core/blob/master/src/ontobdc/cli/adapter/command.py"><code>cli/adapter/command.py</code></a> - health checks, discovery, matching, and command construction;</li>
 <li><a href="https://github.com/OntoBDC/ontobdc-core/blob/master/src/ontobdc/cli/adapter/renderer.py"><code>cli/adapter/renderer.py</code></a> - render modes, framed and borderless Terminal Surface adapters, and response presentation;</li>

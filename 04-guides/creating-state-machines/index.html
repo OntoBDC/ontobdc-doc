@@ -3316,8 +3316,7 @@ class is instantiated.</p>
 </ul>
 <p>The <code>check()</code>/<code>_matches()</code> split is the canonical flag-parsing approach for
 commands that accept two or more flags in any order. <code>_values()</code> returns a
-tuple of flag values after consuming them from a mutable <code>remaining:
-List[str]</code> copy of the args; anything left over means the args match a
+tuple of flag values after consuming them from a mutable <code>remaining: List[str]</code> copy of the args; anything left over means the args match a
 different command and this command must report <code>False</code>.</p>
 <h2 id="architectural-rules-that-are-enforced-across-every-machine">Architectural rules that are enforced across every machine</h2>
 <p>These are not recommendations. They are what existing machines already do,

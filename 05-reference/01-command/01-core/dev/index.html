@@ -2156,17 +2156,6 @@ body[data-md-color-scheme="slate"] .ob-logo {
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#code-deploy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        code --deploy
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2347,17 +2336,6 @@ body[data-md-color-scheme="slate"] .ob-logo {
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#code-deploy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        code --deploy
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2377,7 +2355,7 @@ body[data-md-color-scheme="slate"] .ob-logo {
 
 <p><a href="../../">↑ UP</a></p>
 <h1 id="ontobdc-dev-commands"><code>ontobdc dev</code> commands</h1>
-<p><code>ontobdc dev</code> is the command line of the OntoBDC development workspace: Git operations across its repositories, test runners, ontology generation, and package deploy. The commands come from the <code>ontobdc-dev</code> package.</p>
+<p><code>ontobdc dev</code> is the command line of the OntoBDC development workspace: Git operations across its repositories, test runners, and ontology generation. The commands come from the <code>ontobdc-dev</code> package.</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"ontobdc[dev]"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>--help
@@ -2402,19 +2380,23 @@ body[data-md-color-scheme="slate"] .ob-logo {
 </tr>
 <tr>
 <td><a href="#test"><code>test</code></a></td>
-<td>Run the Python test suites</td>
+<td>List the available test runners</td>
 </tr>
 <tr>
-<td><a href="#test-ddock"><code>test --ddock</code></a></td>
-<td>List and run the tests of a dDock workspace</td>
+<td><a href="#test"><code>test --machine --system &lt;name&gt;</code></a></td>
+<td>Run the state-machine tests of a system from <code>.gitmodules</code></td>
+</tr>
+<tr>
+<td><a href="#test"><code>test --e2e --system &lt;name&gt;</code></a></td>
+<td>Run the end-to-end tests of a system from <code>.gitmodules</code></td>
+</tr>
+<tr>
+<td><a href="#test-ddock"><code>test --ddock &lt;event\|machine\|e2e&gt;</code></a></td>
+<td>List and run the dDock tests of a system from <code>.gitmodules</code></td>
 </tr>
 <tr>
 <td><a href="#ontology-create-commands"><code>ontology --create commands</code></a></td>
 <td>Write the registered commands into an ontology file</td>
-</tr>
-<tr>
-<td><a href="#code-deploy"><code>code --deploy</code></a></td>
-<td>Deploy a Cockpit package</td>
 </tr>
 </tbody>
 </table>
@@ -2449,10 +2431,11 @@ body[data-md-color-scheme="slate"] .ob-logo {
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>branch<span class="w"> </span>--pull
 </code></pre></div>
 <h2 id="test"><code>test</code></h2>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span>
-ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--machine<span class="w"> </span><span class="o">[</span>&lt;module&gt;<span class="o">]</span>
-ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--e2e<span class="w"> </span><span class="o">[</span>&lt;module&gt;<span class="o">]</span>
+<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="o">[</span>--system<span class="w"> </span>&lt;name&gt;<span class="o">]</span>
+ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--machine<span class="w"> </span><span class="o">[</span>&lt;module&gt;<span class="o">]</span><span class="w"> </span>--system<span class="w"> </span>&lt;name&gt;
+ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--e2e<span class="w"> </span><span class="o">[</span>&lt;module&gt;<span class="o">]</span><span class="w"> </span>--system<span class="w"> </span>&lt;name&gt;
 </code></pre></div>
+<p><code>test</code> and <code>test --help</code> list the available test runners. <code>--system</code> is optional on that listing.</p>
 <table>
 <thead>
 <tr>
@@ -2466,20 +2449,21 @@ ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test<
 <td>Lists the test runners</td>
 </tr>
 <tr>
-<td><code>test --machine</code></td>
-<td>Runs the state machine tests, in <code>ontobdc/test/machine</code></td>
+<td><code>test --machine --system &lt;name&gt;</code></td>
+<td>Runs the state machine tests, in <code>&lt;system_path&gt;/test/machine</code></td>
 </tr>
 <tr>
-<td><code>test --e2e</code></td>
-<td>Runs the end-to-end tests, in <code>ontobdc/test/e2e</code></td>
+<td><code>test --e2e --system &lt;name&gt;</code></td>
+<td>Runs the end-to-end tests, in <code>&lt;system_path&gt;/test/e2e</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>&lt;module&gt;</code> is a path below that folder; without it the whole folder runs. These commands need a workspace checkout that has <code>ontobdc/test</code>.</p>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--machine<span class="w"> </span>container
+<p><code>--system &lt;name&gt;</code> is <strong>required</strong> for <code>--machine</code> and <code>--e2e</code>. <code>&lt;name&gt;</code> is resolved from <code>.gitmodules</code> in the workspace root, matching the submodule section name, the submodule path, or the path basename. The flags may appear in any order. When <code>--system</code> is omitted or the name is not in <code>.gitmodules</code>, the command fails and lists the available systems from <code>.gitmodules</code>.</p>
+<p><code>&lt;module&gt;</code> is a slash-separated path below <code>test/machine</code> or <code>test/e2e</code>; without it the whole folder runs. These commands need a workspace checkout that has <code>.gitmodules</code> and the selected system's <code>test</code> folder.</p>
+<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--machine<span class="w"> </span>container<span class="w"> </span>--system<span class="w"> </span>ontobdc
 </code></pre></div>
 <h2 id="test-ddock"><code>test --ddock</code></h2>
-<p>Tests of the TypeScript side, in a dDock workspace. <code>&lt;path&gt;</code> is the current directory when omitted.</p>
+<p>Tests of the TypeScript side, in the dDock workspace of a system from <code>.gitmodules</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2492,25 +2476,26 @@ ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test<
 <tbody>
 <tr>
 <td>Event listeners</td>
-<td><code>test --ddock [&lt;path&gt;] --event --list</code></td>
-<td><code>test --ddock [&lt;path&gt;] --event</code></td>
-<td><code>test --ddock [&lt;path&gt;] --event &lt;event_name&gt;</code></td>
+<td><code>test --ddock event --system &lt;name&gt; --list</code></td>
+<td><code>test --ddock event --system &lt;name&gt;</code></td>
+<td><code>test --ddock event &lt;event_name&gt; --system &lt;name&gt;</code></td>
 </tr>
 <tr>
 <td>TypeScript state machines</td>
-<td><code>test --ddock [&lt;path&gt;] --machine --list</code></td>
-<td><code>test --ddock [&lt;path&gt;] --machine</code></td>
-<td><code>test --ddock [&lt;path&gt;] --machine &lt;machine_name&gt;</code></td>
+<td><code>test --ddock machine --system &lt;name&gt; --list</code></td>
+<td><code>test --ddock machine --system &lt;name&gt;</code></td>
+<td><code>test --ddock machine &lt;machine_name&gt; --system &lt;name&gt;</code></td>
 </tr>
 <tr>
 <td>Playwright end-to-end</td>
-<td><code>test --ddock [&lt;path&gt;] --e2e --list</code></td>
-<td><code>test --ddock [&lt;path&gt;] --e2e</code></td>
-<td><code>test --ddock [&lt;path&gt;] --e2e &lt;spec_name&gt;</code></td>
+<td><code>test --ddock e2e --system &lt;name&gt; --list</code></td>
+<td><code>test --ddock e2e --system &lt;name&gt;</code></td>
+<td><code>test --ddock e2e &lt;spec_name&gt; --system &lt;name&gt;</code></td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--ddock<span class="w"> </span>./src<span class="w"> </span>--event<span class="w"> </span>--list
+<p><code>--ddock</code> takes what to test, <code>event</code>, <code>machine</code> or <code>e2e</code>, and then, to run only one, its name. <code>--system &lt;name&gt;</code> is <strong>required</strong> for <code>test --ddock</code>. <code>&lt;name&gt;</code> is resolved from <code>.gitmodules</code> in the workspace root, matching the submodule section name, the submodule path, or the path basename. The command looks for a <code>ddock</code> directory inside that repository, or uses the repository root when it is a standalone dDock repository. The flags may appear in any order. When <code>--system</code> is omitted or the name is not in <code>.gitmodules</code>, the command fails and lists the available systems from <code>.gitmodules</code>.</p>
+<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--ddock<span class="w"> </span>event<span class="w"> </span>--system<span class="w"> </span>ontobdc-ddock<span class="w"> </span>--list
 </code></pre></div>
 <h2 id="ontology-create-commands"><code>ontology --create commands</code></h2>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>ontology<span class="w"> </span>--create<span class="w"> </span>commands<span class="w"> </span><span class="o">[</span>--system<span class="w"> </span>&lt;name&gt;<span class="o">]</span><span class="w"> </span>--output<span class="w"> </span>&lt;file.ttl&gt;
@@ -2594,10 +2579,6 @@ ontobdc<span class="w"> </span>dev<span class="w"> </span><span class="nb">test<
 </div>
 <div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>ontology<span class="w"> </span>--create<span class="w"> </span>commands<span class="w"> </span>--output<span class="w"> </span>commands.ttl
 </code></pre></div>
-<h2 id="code-deploy"><code>code --deploy</code></h2>
-<div class="highlight"><pre><span></span><code>ontobdc<span class="w"> </span>dev<span class="w"> </span>code<span class="w"> </span>--deploy<span class="w"> </span>&lt;major<span class="p">|</span>minor<span class="p">|</span>patch&gt;
-</code></pre></div>
-<p>Deploys a Cockpit package through the package deploy state machine. <code>minus</code> is accepted as an alias of <code>minor</code>. It is a <strong>publishing operation</strong>: it merges <code>daybreak-release</code> into <code>master</code>, creates releases and updates production.</p>
 
 
 
